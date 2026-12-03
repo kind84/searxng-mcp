@@ -13,20 +13,53 @@ const RpcMethod = enum {
     @"notifications/cancelled",
 };
 
-/// Successful response.
-const Result = struct {
+const SchemaType = enum {
+    integer,
+    object,
+    string,
+};
+
+/// Successful response to the `initialize` RPC method.
+const InitializeResult = struct {
     protocolVersion: ?[]const u8 = null,
     capabilities: ?Capabilities = null,
     serverInfo: ?ServerInfo = null,
 };
 
-const Capabilities = struct {
-    tools: Tools,
+/// Successful response to the `tools/list` RPC method.
+const ToolsListResult = struct { tools: []const Tool };
+
+const Capabilities = struct { tools: Tools };
+
+const InputSchema = struct {
+    type: SchemaType = .object,
+    properties: SchemaProperties,
+    required: []const []const u8,
 };
 
-const Tools = struct {
-    listChanged: bool,
+const SchemaCount = struct {
+    type: SchemaType = .integer,
+    minimum: ?i64,
+    maximum: ?i64,
 };
+
+const SchemaProperties = struct {
+    query: SchemaQuery,
+    count: SchemaCount,
+};
+
+const SchemaQuery = struct {
+    type: SchemaType = .string,
+    description: []const u8,
+};
+
+const Tool = struct {
+    name: []const u8,
+    description: []const u8,
+    inputSchema: InputSchema,
+};
+
+const Tools = struct { listChanged: bool };
 
 const ServerInfo = struct {
     name: []const u8,
@@ -108,7 +141,7 @@ fn serve(a: std.mem.Allocator, in: *std.Io.Reader, out: *std.Io.Writer) !void {
 fn handleMethod(out: *std.Io.Writer, method: []const u8, id: std.json.Value, params_val: ?std.json.Value) !void {
     switch (std.meta.stringToEnum(RpcMethod, method) orelse return error.UnknownMethod) {
         .initialize => {
-            try resultAnswer(out, id, .{
+            try resultAnswer(InitializeResult, .{
                 .protocolVersion = sw: switch (params_val orelse .null) {
                     .object => |o| if (o.get("protocolVersion")) |pv| {
                         switch (pv) {
@@ -120,21 +153,36 @@ fn handleMethod(out: *std.Io.Writer, method: []const u8, id: std.json.Value, par
                 },
                 .capabilities = .{ .tools = .{ .listChanged = false } },
                 .serverInfo = server_info,
-            });
+            }, id, out);
         },
-        .ping => try resultAnswer(out, id, .{}),
-        .@"tools/list" => return error.UnknownMethod,
+        .ping => try resultAnswer(struct {}, .{}, id, out),
+        .@"tools/list" => try resultAnswer(ToolsListResult, .{
+            .tools = &[_]Tool{
+                .{
+                    .name = "search",
+                    .description = "Search the web through the user's SearXNG server. Use it for recent events, software versions and documentation.",
+                    .inputSchema = .{
+                        .type = .object,
+                        .properties = .{
+                            .query = .{ .description = "Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it." },
+                            .count = .{ .minimum = 1, .maximum = 10 },
+                        },
+                        .required = &[_][]const u8{"query"},
+                    },
+                },
+            },
+        }, id, out),
         .@"tools/call" => return error.UnknownMethod,
         else => return error.UnknownMethod,
     }
 }
 
-fn resultAnswer(out: *std.Io.Writer, id: std.json.Value, result: Result) !void {
+fn resultAnswer(T: type, result: T, id: std.json.Value, out: *std.Io.Writer) !void {
     var j: std.json.Stringify = .{ .writer = out, .options = .{ .emit_null_optional_fields = false } };
     try j.write(struct {
         jsonrpc: []const u8,
         id: ?std.json.Value,
-        result: Result,
+        result: T,
     }{
         .jsonrpc = "2.0",
         .id = id,
@@ -170,7 +218,7 @@ test "serve" {
         \\{"jsonrpc":"2.0","id":4,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}
         \\{"jsonrpc":"2.0","id":5,"method":"initialize","params":{"protocolVersion": 42}}
         \\{"jsonrpc":"2.0","id":6,"method":"initialize"}
-        \\{"jsonrpc":"2.0","id":7,"method":"tools/list"}
+        \\{"jsonrpc":"2.0","id":7,"method":"tools/list", "params":{"cursor": "x"}}
         \\{"jsonrpc":"2.0","id":8,"method":"tools/call"}
         \\{"jsonrpc":"2.0","method":"notifications/initialized"}
         \\{"jsonrpc":"2.0","method":"notifications/xyz"}
@@ -192,7 +240,7 @@ test "serve" {
         \\{"jsonrpc":"2.0","id":4,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"searxng","version":"0.1"}}}
         \\{"jsonrpc":"2.0","id":5,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"searxng","version":"0.1"}}}
         \\{"jsonrpc":"2.0","id":6,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"searxng","version":"0.1"}}}
-        \\{"jsonrpc":"2.0","id":7,"error":{"code":-32601,"message":"Method not found"}}
+        \\{"jsonrpc":"2.0","id":7,"result":{"tools":[{"name":"search","description":"Search the web through the user's SearXNG server. Use it for recent events, software versions and documentation.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it."},"count":{"type":"integer","minimum":1,"maximum":10}},"required":["query"]}}]}}
         \\{"jsonrpc":"2.0","id":8,"error":{"code":-32601,"message":"Method not found"}}
         \\{"jsonrpc":"2.0","id":"abc","result":{}}
         \\{"jsonrpc":"2.0","id":null,"error":{"code":-32600,"message":"Invalid request: invalid id"}}
