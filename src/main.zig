@@ -41,6 +41,7 @@ const SchemaCount = struct {
     type: SchemaType = .integer,
     minimum: ?i64,
     maximum: ?i64,
+    description: []const u8,
 };
 
 const SchemaProperties = struct {
@@ -72,11 +73,31 @@ const Error = struct {
     message: []const u8,
 };
 
-// pub fn main(init: std.process.Init) !void {
-// }
+pub fn main(init: std.process.Init) !void {
+    var read_buf: [1 << 16]u8 = undefined; // 64 KiB
+    var write_buf: [1 << 16]u8 = undefined; // 64 KiB
+    var stdin = std.Io.File.stdin().reader(init.io, &read_buf);
+    var stdout = std.Io.File.stdout().writer(init.io, &write_buf);
+
+    try serve(init.gpa, &stdin.interface, &stdout.interface);
+}
 
 fn serve(a: std.mem.Allocator, in: *std.Io.Reader, out: *std.Io.Writer) !void {
-    while (try in.takeDelimiter('\n')) |line| {
+    while (true) {
+        const maybe_line = in.takeDelimiter('\n') catch |err| switch (err) {
+            error.StreamTooLong => {
+                std.log.warn("failed to read line too long", .{});
+                try errorAnswer(out, null, Error{ .code = -32700, .message = "Parse error" });
+                _ = in.discardDelimiterInclusive('\n') catch |discard_err| switch (discard_err) {
+                    error.EndOfStream => return,
+                    else => return discard_err,
+                };
+                continue;
+            },
+            else => return err,
+        };
+
+        const line = maybe_line orelse break; // done reading.
         if (line.len == 0) continue;
 
         var p = std.json.parseFromSlice(std.json.Value, a, line, .{}) catch |err| {
@@ -165,7 +186,7 @@ fn handleMethod(out: *std.Io.Writer, method: []const u8, id: std.json.Value, par
                         .type = .object,
                         .properties = .{
                             .query = .{ .description = "Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it." },
-                            .count = .{ .minimum = 1, .maximum = 10 },
+                            .count = .{ .minimum = 1, .maximum = 10, .description = "Number of results. Default 5." },
                         },
                         .required = &[_][]const u8{"query"},
                     },
@@ -218,14 +239,15 @@ test "serve" {
         \\{"jsonrpc":"2.0","id":4,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}
         \\{"jsonrpc":"2.0","id":5,"method":"initialize","params":{"protocolVersion": 42}}
         \\{"jsonrpc":"2.0","id":6,"method":"initialize"}
-        \\{"jsonrpc":"2.0","id":7,"method":"tools/list", "params":{"cursor": "x"}}
-        \\{"jsonrpc":"2.0","id":8,"method":"tools/call"}
+        \\{"jsonrpc":"2.0","id":7,"method":"tools/list"}
+        \\{"jsonrpc":"2.0","id":8,"method":"tools/list", "params":{"cursor": "x"}}
+        \\{"jsonrpc":"2.0","id":9,"method":"tools/call"}
         \\{"jsonrpc":"2.0","method":"notifications/initialized"}
         \\{"jsonrpc":"2.0","method":"notifications/xyz"}
         \\{"jsonrpc":"2.0","id":"abc","method":"ping"}
         \\{"jsonrpc":"2.0","id":true,"method":"ping"}
     );
-    var buf: [2056]u8 = undefined;
+    var buf: [1 << 12]u8 = undefined;
     var w: std.Io.Writer = .fixed(&buf);
 
     try serve(std.testing.allocator, &r, &w);
@@ -240,8 +262,9 @@ test "serve" {
         \\{"jsonrpc":"2.0","id":4,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"searxng","version":"0.1"}}}
         \\{"jsonrpc":"2.0","id":5,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"searxng","version":"0.1"}}}
         \\{"jsonrpc":"2.0","id":6,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"searxng","version":"0.1"}}}
-        \\{"jsonrpc":"2.0","id":7,"result":{"tools":[{"name":"search","description":"Search the web through the user's SearXNG server. Use it for recent events, software versions and documentation.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it."},"count":{"type":"integer","minimum":1,"maximum":10}},"required":["query"]}}]}}
-        \\{"jsonrpc":"2.0","id":8,"error":{"code":-32601,"message":"Method not found"}}
+        \\{"jsonrpc":"2.0","id":7,"result":{"tools":[{"name":"search","description":"Search the web through the user's SearXNG server. Use it for recent events, software versions and documentation.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it."},"count":{"type":"integer","minimum":1,"maximum":10,"description":"Number of results. Default 5."}},"required":["query"]}}]}}
+        \\{"jsonrpc":"2.0","id":8,"result":{"tools":[{"name":"search","description":"Search the web through the user's SearXNG server. Use it for recent events, software versions and documentation.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it."},"count":{"type":"integer","minimum":1,"maximum":10,"description":"Number of results. Default 5."}},"required":["query"]}}]}}
+        \\{"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"Method not found"}}
         \\{"jsonrpc":"2.0","id":"abc","result":{}}
         \\{"jsonrpc":"2.0","id":null,"error":{"code":-32600,"message":"Invalid request: invalid id"}}
         \\
