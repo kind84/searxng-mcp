@@ -1,6 +1,7 @@
 const std = @import("std");
 
-const default_version = "2025-11-25";
+const default_protocol_version = "2025-11-25";
+const default_count = 5;
 const server_info = ServerInfo{ .name = "searxng", .version = "0.1" };
 
 /// RPC methods.
@@ -13,6 +14,7 @@ const RpcMethod = enum {
     @"notifications/cancelled",
 };
 
+/// Available input schema types.
 const SchemaType = enum {
     integer,
     object,
@@ -26,45 +28,64 @@ const InitializeResult = struct {
     serverInfo: ?ServerInfo = null,
 };
 
-/// Successful response to the `tools/list` RPC method.
-const ToolsListResult = struct { tools: []const Tool };
-
+/// The capabilities exposed to the `initialize` RPC call.
 const Capabilities = struct { tools: Tools };
-
-const InputSchema = struct {
-    type: SchemaType = .object,
-    properties: SchemaProperties,
-    required: []const []const u8,
-};
-
-const SchemaCount = struct {
-    type: SchemaType = .integer,
-    minimum: ?i64,
-    maximum: ?i64,
-    description: []const u8,
-};
-
-const SchemaProperties = struct {
-    query: SchemaQuery,
-    count: SchemaCount,
-};
-
-const SchemaQuery = struct {
-    type: SchemaType = .string,
-    description: []const u8,
-};
-
-const Tool = struct {
-    name: []const u8,
-    description: []const u8,
-    inputSchema: InputSchema,
-};
 
 const Tools = struct { listChanged: bool };
 
 const ServerInfo = struct {
     name: []const u8,
     version: []const u8,
+};
+
+/// Successful response to the `tools/list` RPC method.
+const ToolsListResult = struct { tools: []const Tool };
+
+/// Tool definition returned by the `tools/list` response.
+const Tool = struct {
+    name: []const u8,
+    description: []const u8,
+    inputSchema: InputSchema,
+};
+
+/// The schema a tool expects as input.
+const InputSchema = struct {
+    type: SchemaType = .object,
+    properties: SchemaProperties,
+    required: []const []const u8,
+};
+
+/// The properties of the tool input schema.
+const SchemaProperties = struct {
+    query: SchemaQuery,
+    count: SchemaCount,
+};
+
+/// Query property schema.
+const SchemaQuery = struct {
+    type: SchemaType = .string,
+    description: []const u8,
+};
+
+/// Count property schema.
+const SchemaCount = struct {
+    type: SchemaType = .integer,
+    minimum: ?u8,
+    maximum: ?u8,
+    description: []const u8,
+};
+
+/// Successful response to the `tools/call` RPC method.
+const ToolsCallResult = struct {
+    content: ?[]const ContentBlock = null,
+    isError: bool,
+};
+
+/// A block of content included in the `tools/call` response `content` field.
+/// This server only ever answers with `text` type.
+const ContentBlock = struct {
+    type: []const u8 = "text",
+    text: []const u8,
 };
 
 /// Error response.
@@ -100,14 +121,14 @@ fn serve(a: std.mem.Allocator, in: *std.Io.Reader, out: *std.Io.Writer) !void {
         const line = maybe_line orelse break; // done reading.
         if (line.len == 0) continue;
 
-        var p = std.json.parseFromSlice(std.json.Value, a, line, .{}) catch |err| {
+        var req = std.json.parseFromSlice(std.json.Value, a, line, .{}) catch |err| {
             std.log.warn("failed to parse json string: {}", .{err});
             try errorAnswer(out, null, Error{ .code = -32700, .message = "Parse error" });
             continue;
         };
-        defer p.deinit();
+        defer req.deinit();
 
-        const obj = switch (p.value) {
+        const obj = switch (req.value) {
             .object => |o| o,
             else => {
                 std.log.warn("message is not an object", .{});
@@ -148,10 +169,23 @@ fn serve(a: std.mem.Allocator, in: *std.Io.Reader, out: *std.Io.Writer) !void {
             continue;
         }
 
-        handleMethod(out, method, id, obj.get("params")) catch |err| switch (err) {
+        handle(a, out, method, id, obj.get("params")) catch |err| switch (err) {
+            error.InvalidParams => {
+                std.log.warn("invalid params: {}", .{err});
+                try errorAnswer(out, id, Error{ .code = -32602, .message = "Invalid params" });
+                continue;
+            },
             error.UnknownMethod => {
                 std.log.warn("method not found: {s}", .{method});
                 try errorAnswer(out, id, Error{ .code = -32601, .message = "Method not found" });
+                continue;
+            },
+            error.UnknownTool => {
+                const tool = obj.get("params").?.object.get("name").?.string;
+                std.log.warn("tool not found: {s}", .{tool});
+                const msg = try a.print("Unknown tool: {s}", .{tool});
+                defer a.free(msg);
+                try errorAnswer(out, id, Error{ .code = -32602, .message = msg });
                 continue;
             },
             else => return err,
@@ -159,7 +193,13 @@ fn serve(a: std.mem.Allocator, in: *std.Io.Reader, out: *std.Io.Writer) !void {
     }
 }
 
-fn handleMethod(out: *std.Io.Writer, method: []const u8, id: std.json.Value, params_val: ?std.json.Value) !void {
+fn handle(
+    a: std.mem.Allocator,
+    out: *std.Io.Writer,
+    method: []const u8,
+    id: std.json.Value,
+    params_val: ?std.json.Value,
+) !void {
     switch (std.meta.stringToEnum(RpcMethod, method) orelse return error.UnknownMethod) {
         .initialize => {
             try resultAnswer(InitializeResult, .{
@@ -167,10 +207,10 @@ fn handleMethod(out: *std.Io.Writer, method: []const u8, id: std.json.Value, par
                     .object => |o| if (o.get("protocolVersion")) |pv| {
                         switch (pv) {
                             .string => |s| break :sw s,
-                            else => break :sw default_version,
+                            else => break :sw default_protocol_version,
                         }
-                    } else default_version,
-                    else => default_version,
+                    } else default_protocol_version,
+                    else => default_protocol_version,
                 },
                 .capabilities = .{ .tools = .{ .listChanged = false } },
                 .serverInfo = server_info,
@@ -193,7 +233,64 @@ fn handleMethod(out: *std.Io.Writer, method: []const u8, id: std.json.Value, par
                 },
             },
         }, id, out),
-        .@"tools/call" => return error.UnknownMethod,
+        .@"tools/call" => {
+            const params = switch (params_val orelse .null) {
+                .object => |o| o,
+                else => return error.InvalidParams,
+            };
+
+            switch (params.get("name") orelse return error.InvalidParams) {
+                .string => |s| {
+                    if (!std.mem.eql(u8, "search", s)) return error.UnknownTool;
+                },
+                else => return error.InvalidParams,
+            }
+
+            const args = switch (params.get("arguments") orelse {
+                try resultAnswer(ToolsCallResult, .{ .isError = true }, id, out);
+                return;
+            }) {
+                .object => |o| o,
+                else => {
+                    try resultAnswer(ToolsCallResult, .{ .isError = true }, id, out);
+                    return;
+                },
+            };
+            const query = switch (args.get("query") orelse {
+                try resultAnswer(ToolsCallResult, .{ .isError = true }, id, out);
+                return;
+            }) {
+                .string => |s| s,
+                else => {
+                    try resultAnswer(ToolsCallResult, .{ .isError = true }, id, out);
+                    return;
+                },
+            };
+            const count = sw: switch (args.get("count") orelse .null) {
+                .integer => |i| {
+                    if (i < 1 or i > 10) {
+                        try resultAnswer(ToolsCallResult, .{ .isError = true }, id, out);
+                        return;
+                    }
+                    break :sw i;
+                },
+                .null => default_count,
+                else => {
+                    try resultAnswer(ToolsCallResult, .{ .isError = true }, id, out);
+                    return;
+                },
+            };
+
+            // TODO call searxng
+
+            const msg = try a.print("query: {s} - count: {d}", .{ query, count });
+            defer a.free(msg);
+
+            try resultAnswer(ToolsCallResult, .{
+                .content = &[_]ContentBlock{.{ .text = msg }},
+                .isError = false,
+            }, id, out);
+        },
         else => return error.UnknownMethod,
     }
 }
@@ -241,7 +338,8 @@ test "serve" {
         \\{"jsonrpc":"2.0","id":6,"method":"initialize"}
         \\{"jsonrpc":"2.0","id":7,"method":"tools/list"}
         \\{"jsonrpc":"2.0","id":8,"method":"tools/list", "params":{"cursor": "x"}}
-        \\{"jsonrpc":"2.0","id":9,"method":"tools/call"}
+        \\{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"search","arguments":{"query":"searxng release notes","count":3}}}
+        \\{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"search","arguments":{}}}
         \\{"jsonrpc":"2.0","method":"notifications/initialized"}
         \\{"jsonrpc":"2.0","method":"notifications/xyz"}
         \\{"jsonrpc":"2.0","id":"abc","method":"ping"}
@@ -264,7 +362,8 @@ test "serve" {
         \\{"jsonrpc":"2.0","id":6,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"searxng","version":"0.1"}}}
         \\{"jsonrpc":"2.0","id":7,"result":{"tools":[{"name":"search","description":"Search the web through the user's SearXNG server. Use it for recent events, software versions and documentation.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it."},"count":{"type":"integer","minimum":1,"maximum":10,"description":"Number of results. Default 5."}},"required":["query"]}}]}}
         \\{"jsonrpc":"2.0","id":8,"result":{"tools":[{"name":"search","description":"Search the web through the user's SearXNG server. Use it for recent events, software versions and documentation.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it."},"count":{"type":"integer","minimum":1,"maximum":10,"description":"Number of results. Default 5."}},"required":["query"]}}]}}
-        \\{"jsonrpc":"2.0","id":9,"error":{"code":-32601,"message":"Method not found"}}
+        \\{"jsonrpc":"2.0","id":9,"result":{"content":[{"type":"text","text":"query: searxng release notes - count: 3"}],"isError":false}}
+        \\{"jsonrpc":"2.0","id":10,"result":{"isError":true}}
         \\{"jsonrpc":"2.0","id":"abc","result":{}}
         \\{"jsonrpc":"2.0","id":null,"error":{"code":-32600,"message":"Invalid request: invalid id"}}
         \\
