@@ -4,7 +4,7 @@ const default_protocol_version = "2025-11-25";
 const default_count = 5;
 const server_info = ServerInfo{ .name = "searxng", .version = "0.1" };
 
-const searchFunc = *const fn (a: std.mem.Allocator, io: std.Io, query: []const u8, count: i64) anyerror![]const u8;
+const searchFunc = *const fn (a: std.mem.Allocator, io: std.Io, query: []const u8, count: u8) anyerror![]const u8;
 
 /// RPC methods.
 const RpcMethod = enum {
@@ -250,6 +250,7 @@ fn handle(
                 else => return error.InvalidParams,
             }
 
+            // TODO: send `content` also when .isError = true
             const args = switch (params.get("arguments") orelse {
                 try resultAnswer(ToolsCallResult, .{ .isError = true }, id, out);
                 return;
@@ -260,23 +261,29 @@ fn handle(
                     return;
                 },
             };
-            const query = switch (args.get("query") orelse {
+            const query = sw: switch (args.get("query") orelse {
                 try resultAnswer(ToolsCallResult, .{ .isError = true }, id, out);
                 return;
             }) {
-                .string => |s| s,
+                .string => |s| {
+                    if (s.len == 0) {
+                        try resultAnswer(ToolsCallResult, .{ .isError = true }, id, out);
+                        return;
+                    }
+                    break :sw s;
+                },
                 else => {
                     try resultAnswer(ToolsCallResult, .{ .isError = true }, id, out);
                     return;
                 },
             };
-            const count = sw: switch (args.get("count") orelse .null) {
+            const count: u8 = sw: switch (args.get("count") orelse .null) {
                 .integer => |i| {
                     if (i < 1 or i > 10) {
                         try resultAnswer(ToolsCallResult, .{ .isError = true }, id, out);
                         return;
                     }
-                    break :sw i;
+                    break :sw @intCast(i);
                 },
                 .null => default_count,
                 else => {
@@ -285,7 +292,26 @@ fn handle(
                 },
             };
 
-            const result = try searchFn(a, io, query, count);
+            const result = searchFn(a, io, query, count) catch |err| switch (err) {
+                error.NoResults => {
+                    const msg = try a.print("No results for: {s}", .{query});
+                    defer a.free(msg);
+                    try resultAnswer(ToolsCallResult, .{
+                        .content = &[_]ContentBlock{.{ .text = msg }},
+                        .isError = false,
+                    }, id, out);
+                    return;
+                },
+                else => {
+                    const msg = try a.print("SearXNG request failed: {s}", .{@errorName(err)});
+                    defer a.free(msg);
+                    try resultAnswer(ToolsCallResult, .{
+                        .content = &[_]ContentBlock{.{ .text = msg }},
+                        .isError = true,
+                    }, id, out);
+                    return;
+                },
+            };
             defer a.free(result);
 
             try resultAnswer(ToolsCallResult, .{
@@ -327,7 +353,14 @@ fn errorAnswer(out: *std.Io.Writer, id: ?std.json.Value, err: Error) !void {
     try out.flush();
 }
 
-fn search(a: std.mem.Allocator, io: std.Io, query: []const u8, count: i64) ![]const u8 {
+fn validCharFn(c: u8) bool {
+    return switch (c) {
+        'A'...'Z', 'a'...'z', '0'...'9', '-', '.', '_', '~' => true,
+        else => false,
+    };
+}
+
+fn search(a: std.mem.Allocator, io: std.Io, query: []const u8, count: u8) ![]const u8 {
     var http = std.http.Client{
         .allocator = a,
         .io = io,
@@ -337,31 +370,33 @@ fn search(a: std.mem.Allocator, io: std.Io, query: []const u8, count: i64) ![]co
     var w: std.Io.Writer.Allocating = .init(a);
     defer w.deinit();
 
+    var buf: std.Io.Writer.Allocating = .init(a);
+    defer buf.deinit();
+    try std.Uri.Component.percentEncode(&buf.writer, query, validCharFn);
+
     var u = try std.Uri.parse("http://192.168.1.7:8888/search");
-    const q = try a.print("q={s}&format=json", .{query});
+    const q = try a.print("q={s}&format=json", .{buf.written()});
     defer a.free(q);
-    u.query = .{ .raw = q };
+
+    u.query = .{ .percent_encoded = q };
 
     const res = try http.fetch(.{
-        .headers = .{
-            .content_type = .{ .override = "text/plain" },
-        },
         .location = .{ .uri = u },
-        .method = std.http.Method.POST,
+        .method = std.http.Method.GET,
         .response_writer = &w.writer,
     });
 
     const res_str = try w.toOwnedSlice();
     defer a.free(res_str);
 
-    if (res.status.class() == .client_error or res.status.class() == .server_error) {
-        std.log.warn("{s}", .{res.status.phrase().?});
-        return error.SearchError;
+    if (res.status.class() != .success) {
+        std.log.warn("request failed with status code {d}", .{res.status});
+        return error.BadStatus;
     }
 
     var body = std.json.parseFromSlice(std.json.Value, a, res_str, .{}) catch |err| {
         std.log.warn("failed parsing search results to json: {}", .{err});
-        return error.SearchError;
+        return error.ParseHttpBody;
     };
     defer body.deinit();
 
@@ -370,11 +405,15 @@ fn search(a: std.mem.Allocator, io: std.Io, query: []const u8, count: i64) ![]co
             if (obj.get("results")) |results_val| {
                 switch (results_val) {
                     .array => |arr| {
-                        const cap = @max(count, arr.items.len);
+                        const cap = @min(count, arr.items.len);
                         var list: std.ArrayList(u8) = .empty;
                         defer list.deinit(a);
 
-                        for (arr.items, 0..cap) |item, i| {
+                        if (arr.items.len == 0) {
+                            return error.NoResults;
+                        }
+
+                        for (arr.items[0..cap], 1..cap + 1) |item, i| {
                             const result = switch (item) {
                                 .object => |o| o,
                                 else => continue,
@@ -392,24 +431,29 @@ fn search(a: std.mem.Allocator, io: std.Io, query: []const u8, count: i64) ![]co
                                 else => "",
                             };
 
-                            const result_str = try a.print("{d}. {s}\n{s}\n{s}\n\n", .{ i, title, url, content });
-                            try list.appendSlice(a, result_str);
+                            try list.print(
+                                a,
+                                "{d}. {s}\n{s}\n{s}\n\n",
+                                .{ i, title, url, content },
+                            );
                         }
 
                         return list.toOwnedSlice(a);
                     },
-                    else => return error.SearchError,
+                    else => return error.InvalidResults,
                 }
-            }
+            } else return error.MissingResults;
         },
-        else => return error.SearchError,
+        else => return error.InvalidResponse,
     }
-
-    return "";
 }
 
-fn mockSearch(a: std.mem.Allocator, _: std.Io, query: []const u8, count: i64) ![]const u8 {
+fn mockSearch(a: std.mem.Allocator, _: std.Io, query: []const u8, count: u8) ![]const u8 {
     return a.print("{s}: {d}", .{ query, count });
+}
+
+fn failingSearch(_: std.mem.Allocator, _: std.Io, _: []const u8, _: u8) ![]const u8 {
+    return error.Bad;
 }
 
 test "serve" {
@@ -453,6 +497,21 @@ test "serve" {
         \\{"jsonrpc":"2.0","id":10,"result":{"isError":true}}
         \\{"jsonrpc":"2.0","id":"abc","result":{}}
         \\{"jsonrpc":"2.0","id":null,"error":{"code":-32600,"message":"Invalid request: invalid id"}}
+        \\
+    , w.buffered());
+}
+
+test "serve, search failure" {
+    var r: std.Io.Reader = .fixed(
+        \\{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search","arguments":{"query":"searxng release notes","count":3}}}
+    );
+    var buf: [1 << 12]u8 = undefined;
+    var w: std.Io.Writer = .fixed(&buf);
+
+    try serve(std.testing.allocator, std.testing.io, &r, &w, failingSearch);
+
+    try std.testing.expectEqualStrings(
+        \\{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"SearXNG request failed: Bad"}],"isError":true}}
         \\
     , w.buffered());
 }
