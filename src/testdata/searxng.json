@@ -1,0 +1,1815 @@
+{
+  "query": "searxng release notes",
+  "results": [
+    {
+      "url": "https://priv.au/",
+      "title": "SearXNG",
+      "content": "🇦🇺 Powered by SearXNG - 2026.12.3+44427d4a8 — a privacy-respecting, open metasearch engine Source code | Issue tracker | …Read more",
+      "engine": "bing",
+      "template": "default.html",
+      "parsed_url": [
+        "https",
+        "priv.au",
+        "/",
+        "",
+        "",
+        ""
+      ],
+      "img_src": "",
+      "thumbnail": "",
+      "priority": "",
+      "engines": [
+        "bing"
+      ],
+      "positions": [
+        1
+      ],
+      "score": 1.0,
+      "category": "general",
+      "publishedDate": null,
+      "iframe_src": null
+    },
+    {
+      "url": "https://github.com/searxng/searxng",
+      "title": "GitHub - searxng/searxng: SearXNG is a free internet metasearch …",
+      "content": "Setup To install SearXNG, see Installation guide. To fine-tune SearXNG, see Configuration guide. Further information on how-to can …Read more",
+      "engine": "bing",
+      "template": "default.html",
+      "parsed_url": [
+        "https",
+        "github.com",
+        "/searxng/searxng",
+        "",
+        "",
+        ""
+      ],
+      "img_src": "",
+      "thumbnail": "",
+      "priority": "",
+      "engines": [
+        "bing"
+      ],
+      "positions": [
+        2
+      ],
+      "score": 0.5,
+      "category": "general",
+      "publishedDate": null,
+      "iframe_src": null
+    },
+    {
+      "url": "https://docs.searxng.org/admin/installation-docker.html",
+      "title": "Installation container - SearXNG Documentation (2026.12.1+21ec6283b)",
+      "content": "... note, custom container images are not officially supported):. $ git ... If using Valkey features like bot protection (limiter), you will need to update ...",
+      "engine": "bing",
+      "template": "default.html",
+      "parsed_url": [
+        "https",
+        "docs.searxng.org",
+        "/admin/installation-docker.html",
+        "",
+        "",
+        ""
+      ],
+      "img_src": "",
+      "thumbnail": "",
+      "priority": "",
+      "engines": [
+        "google cse",
+        "bing"
+      ],
+      "positions": [
+        7,
+        10
+      ],
+      "score": 0.4857142857142857,
+      "category": "general",
+      "publishedDate": null,
+      "iframe_src": null
+    },
+    {
+      "url": "https://docs.searxng.org/",
+      "title": "SearXNG Documentation (2026.12.1+21ec6283b)",
+      "content": "Welcome to SearXNG ¶ Search without being tracked. SearXNG is a free internet metasearch engine which aggregates results from …Read more",
+      "engine": "bing",
+      "template": "default.html",
+      "parsed_url": [
+        "https",
+        "docs.searxng.org",
+        "/",
+        "",
+        "",
+        ""
+      ],
+      "img_src": "",
+      "thumbnail": "",
+      "priority": "",
+      "engines": [
+        "bing"
+      ],
+      "positions": [
+        3
+      ],
+      "score": 0.3333333333333333,
+      "category": "general",
+      "publishedDate": null,
+      "iframe_src": null
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/SearXNG",
+      "title": "SearXNG - Wikipedia",
+      "content": "SearXNG removes private data from requests sent to search services. SearXNG itself stores little to no information that can be used …Read more",
+      "engine": "bing",
+      "template": "default.html",
+      "parsed_url": [
+        "https",
+        "en.wikipedia.org",
+        "/wiki/SearXNG",
+        "",
+        "",
+        ""
+      ],
+      "img_src": "",
+      "thumbnail": "",
+      "priority": "",
+      "engines": [
+        "bing"
+      ],
+      "positions": [
+        4
+      ],
+      "score": 0.25,
+      "category": "general",
+      "publishedDate": null,
+      "iframe_src": null
+    },
+    {
+      "template": "default.html",
+      "title": "[RELEASE] SearXNG integration, AI improvements, and fixes - Reddit",
+      "content": "5 ago 2026 ... A new SuggestArr update is available, introducing SearXNG integration and several improvements to AI recommendations, discovery, and Advanced ...",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        4
+      ],
+      "score": 0.25,
+      "category": "general",
+      "url": "https://www.reddit.com/r/SuggestArr/comments/1vfz0rr/release_searxng_integration_ai_improvements_and/",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "www.reddit.com",
+        "/r/SuggestArr/comments/1vfz0rr/release_searxng_integration_ai_improvements_and/",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "url": "https://searx.space/",
+      "title": "SearXNG instances",
+      "content": "This website lists the SearXNG public instances. It is updated every 24 hours, except the response times which are updated every 3 …Read more",
+      "engine": "bing",
+      "template": "default.html",
+      "parsed_url": [
+        "https",
+        "searx.space",
+        "/",
+        "",
+        "",
+        ""
+      ],
+      "img_src": "",
+      "thumbnail": "",
+      "priority": "",
+      "engines": [
+        "bing"
+      ],
+      "positions": [
+        5
+      ],
+      "score": 0.2,
+      "category": "general",
+      "publishedDate": null,
+      "iframe_src": null
+    },
+    {
+      "url": "https://github.com/searxng",
+      "title": "SearXNG.org - GitHub",
+      "content": "Nov 18, 2026 · Python 232 LGPL-3.0 43 2 0 Updated yesterday searxng Public SearXNG is a free internet metasearch engine …Read more",
+      "engine": "bing",
+      "template": "default.html",
+      "parsed_url": [
+        "https",
+        "github.com",
+        "/searxng",
+        "",
+        "",
+        ""
+      ],
+      "img_src": "",
+      "thumbnail": "",
+      "priority": "",
+      "engines": [
+        "bing"
+      ],
+      "positions": [
+        6
+      ],
+      "score": 0.16666666666666666,
+      "category": "general",
+      "publishedDate": null,
+      "iframe_src": null
+    },
+    {
+      "url": "https://searx.tiekoetter.com/",
+      "title": "SearXNG @ searx.tiekoetter.com",
+      "content": "Powered by SearXNG - 2026.11.29+254cb8159 (569b854a2) — a privacy-respecting, open metasearch engine Source code | Issue …Read more",
+      "engine": "bing",
+      "template": "default.html",
+      "parsed_url": [
+        "https",
+        "searx.tiekoetter.com",
+        "/",
+        "",
+        "",
+        ""
+      ],
+      "img_src": "",
+      "thumbnail": "",
+      "priority": "",
+      "engines": [
+        "bing"
+      ],
+      "positions": [
+        8
+      ],
+      "score": 0.125,
+      "category": "general",
+      "publishedDate": null,
+      "iframe_src": null
+    },
+    {
+      "template": "default.html",
+      "title": "searxng/CHANGELOG.rst at master - GitHub",
+      "content": "SearXNG development has been started in the middle of 2021 as a fork of the searx project. Since it beginning its a rolling release pulled from SearXNG's master ...",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcQuii6TXA-FdS3uB__UnV7d7Sc5Y6dwZUyvgncUpPg1eXKc9riYYyu5wtXa",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        1
+      ],
+      "score": 1.0,
+      "category": "general",
+      "url": "https://github.com/searxng/searxng/blob/master/CHANGELOG.rst",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "github.com",
+        "/searxng/searxng/blob/master/CHANGELOG.rst",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "searxng/CHANGELOG.rst at master · searxng/searxng",
+      "content": "SearXNG development has been started in the middle of 2021 as a fork of the searx project.",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/l8srNcz3lPVi29Iyg9SjBsulufcpmeFb4LteI1B1C2A/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9vcGVu/Z3JhcGguZ2l0aHVi/YXNzZXRzLmNvbS8x/ZjQ5NmY4ZjYxOGY4/YmMxNGRlMGQ2ZTlh/ZGE3YmMwYjdiYjQy/NGVjMGE0MGFhYzAx/Yjk1MzJlNzE3NDUz/MTE0L3NlYXJ4bmcv/c2VhcnhuZw",
+      "publishedDate": null,
+      "pubdate": null,
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        1
+      ],
+      "score": 1.0,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXgMT4MvlJREKf0byyMnKOuL46I4ur9aKbWzDP8ZYi9DL-oz83pCeQHqlGeCc3Va9CLe_DXXw3_dx4oJYIzXVVXerYYGjZw2ZeK1Va3ZizEOmbEhZTmQuXah4yTHGkZabaj-4H6QpzwRCbEpazm8zBZhiSmAaTOl8bMvsuyRoy6oUyBdLauD7tYE7yeRu5fCs0Dw",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXgMT4MvlJREKf0byyMnKOuL46I4ur9aKbWzDP8ZYi9DL-oz83pCeQHqlGeCc3Va9CLe_DXXw3_dx4oJYIzXVVXerYYGjZw2ZeK1Va3ZizEOmbEhZTmQuXah4yTHGkZabaj-4H6QpzwRCbEpazm8zBZhiSmAaTOl8bMvsuyRoy6oUyBdLauD7tYE7yeRu5fCs0Dw",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "Releases · searxng/searxng - GitHub",
+      "content": "You can create a release to package software, along with release notes and links to binary files, for other people to use. Learn more about releases in our docs ...",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcRUUUzXyU_DU9JSYYRLcXVQeEDTZM6M60V6FKaNI0ktbs6SBuA9-gDIXIlt",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        2
+      ],
+      "score": 0.5,
+      "category": "general",
+      "url": "https://github.com/searxng/searxng/releases",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "github.com",
+        "/searxng/searxng/releases",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "Releases · searxng/searxng",
+      "content": "You can create a release to package software, along with release notes and links to binary files, for other people to use.",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/bv5In-F001O-0xnuvnq82Z1RXAwqsocOi1O5U4rFefs/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9vcGVu/Z3JhcGguZ2l0aHVi/YXNzZXRzLmNvbS8y/NjU1MmUyM2E4MTA1/MTJlMDFkYTU0Y2Q1/ZDRkOTI1OGVmZmI0/ZTFlNjQzZDU1ZjQx/ZTYxMjhmZDViZDk3/YmJiL3NlYXJ4bmcv/c2VhcnhuZw",
+      "publishedDate": null,
+      "pubdate": null,
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        2
+      ],
+      "score": 0.5,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXgbC-gXS2hTu9-XoGNtoKczFmeqWZMT-RqV4_moZbMmKaCRdvH4kaYmlQzdlTAlubO6DuJfpCcs6wbSyIN5yCkL_6ZTGRYDFE6CHHK8LpN6kl7WibFQIh7GAKbj84xFvYezVY8jrT4oxqKMBYfQXsvIRTVim6IiRYa1OOhQuUpAI",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXgbC-gXS2hTu9-XoGNtoKczFmeqWZMT-RqV4_moZbMmKaCRdvH4kaYmlQzdlTAlubO6DuJfpCcs6wbSyIN5yCkL_6ZTGRYDFE6CHHK8LpN6kl7WibFQIh7GAKbj84xFvYezVY8jrT4oxqKMBYfQXsvIRTVim6IiRYa1OOhQuUpAI",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "SearXNG Documentation (2026.12.3+e4b326b57)",
+      "content": "searxng_extra/update/ · DevOps tooling box · utils/searxng.sh · Source-Code · Custom ... SearXNG is a free internet metasearch engine which aggregates results ...",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcTjfAn7cX_8r6RVgCqamitYT4ZEyMi0Y2cQpWxsmxeZmHsgeXw68Rq6uH3U",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        3
+      ],
+      "score": 0.3333333333333333,
+      "category": "general",
+      "url": "https://searxng.org/",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "searxng.org",
+        "/",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "Releases · docker / searxng · GitLab",
+      "content": "Hardened SearXNG image — privacy-respecting metasearch, non-root, digest-pinned, Trivy-gated.",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/jXD2GGfxG5RsZ9vW6AiKGNh_emLd0cJwqCefP5SetKM/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9naXRs/YWIudHJhdmlzbmVl/bHkuY29tL2Fzc2V0/cy90d2l0dGVyX2Nh/cmQtNTcwZGRiMDZl/ZGY1NmEyMzEyMjUz/YzU4NzI0ODk4NDdh/MGYzODUxMTJkZGJj/ZDcxY2NmYTE1NzBm/ZWJhYjVkMi5qcGc",
+      "publishedDate": "2026-09-12T00:00:00",
+      "pubdate": "2026-09-12 00:00:00",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        3
+      ],
+      "score": 0.3333333333333333,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXgpmiN7IjmX7y0jR8Rvkq0wNhSex2Mpe3xikHFHfcwgUJq76BeQrmGB1u-59gZUcDuqw3zdlPLyzuBTrgu-CjfHN2Hc--KwbBCCL2OGDJgloQQiOIxqlA_Vw5t9M2z_vrSSf_ZgBFJ4JMvGuGiAMwH6RGY8estLe_GjhHT5g9xuUnmn5wQk40fWJenFYE",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXgpmiN7IjmX7y0jR8Rvkq0wNhSex2Mpe3xikHFHfcwgUJq76BeQrmGB1u-59gZUcDuqw3zdlPLyzuBTrgu-CjfHN2Hc--KwbBCCL2OGDJgloQQiOIxqlA_Vw5t9M2z_vrSSf_ZgBFJ4JMvGuGiAMwH6RGY8estLe_GjhHT5g9xuUnmn5wQk40fWJenFYE",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "r/SuggestArr on Reddit: [RELEASE] SearXNG integration, AI ...",
+      "content": "Fixed an issue that prevented Advanced settings from being saved when a legacy LLM temperature value was present",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/HFb3UVuPp4eAy-P4zhLkSEqEUJ9gDvI2vT2NuO4HLpc/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9leHRl/cm5hbC1wcmV2aWV3/LnJlZGQuaXQvcmVs/ZWFzZS1zZWFyeG5n/LWludGVncmF0aW9u/LWFpLWltcHJvdmVt/ZW50cy1hbmQtZml4/ZXMtdjAtQWJGWk9x/d2JCRXV1ZE04dlV3/dkcyXzNxR0xnbk15/MU9CQVJBVVlUUDYz/ay5wbmc_YXV0bz13/ZWJwJnM9NTI0NDMw/ZjYzMWM1MzBiOTJl/MzljNDI5NzUzMDFi/NWRmMmYwODExMA",
+      "publishedDate": "2026-08-05T06:11:53",
+      "pubdate": "2026-08-05 06:11:53",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        4
+      ],
+      "score": 0.25,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXgzLlMD5v4XLCk4Srewh9rgT5gs0l6fddCCz6p-tnCqEzRkhfN3tynbNic9Ihakp6AOvf3gJY4AfmPHKwuULyNCSTG5WqKRPSAPzVMwWzLQ-d_M14raQAzmXfTc7x2ErEfnV4iOmQ6r1_i_PKNs4SyQbLDFFm9MfRMR8q1FIXHSmoJuEvS7DOo_ExJHLh3lM3wI7viHAIRASe_ygmUVvk6-YnQayfdQG-3E2mEv81h99qVncV6M29KRsN",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXgzLlMD5v4XLCk4Srewh9rgT5gs0l6fddCCz6p-tnCqEzRkhfN3tynbNic9Ihakp6AOvf3gJY4AfmPHKwuULyNCSTG5WqKRPSAPzVMwWzLQ-d_M14raQAzmXfTc7x2ErEfnV4iOmQ6r1_i_PKNs4SyQbLDFFm9MfRMR8q1FIXHSmoJuEvS7DOo_ExJHLh3lM3wI7viHAIRASe_ygmUVvk6-YnQayfdQG-3E2mEv81h99qVncV6M29KRsN",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "How to update - SearXNG",
+      "content": "How to update depends on the Installation method. If you have used the Installation Script, use the update command from the utils/searxng.sh script.",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcTjfAn7cX_8r6RVgCqamitYT4ZEyMi0Y2cQpWxsmxeZmHsgeXw68Rq6uH3U",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        5
+      ],
+      "score": 0.2,
+      "category": "general",
+      "url": "https://docs.searxng.org/admin/update-searxng.html",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "docs.searxng.org",
+        "/admin/update-searxng.html",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "Releases · searxng/searxng-docker",
+      "content": "You can create a release to package software, along with release notes and links to binary files, for other people to use.",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/yxX7L4y6hDFrP95R0eRqC6JlsR-m9RYGVvc2ncvG4So/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9vcGVu/Z3JhcGguZ2l0aHVi/YXNzZXRzLmNvbS81/YzYyYWY0MWFlMzQ3/YTE2MGM2NjdjODRk/MmFmOWIyMWQyNzll/OGRhOGMzMzA3MDNh/ZTBmN2IyYzE4NDI4/OGVhL3NlYXJ4bmcv/c2VhcnhuZy1kb2Nr/ZXI",
+      "publishedDate": null,
+      "pubdate": null,
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        5
+      ],
+      "score": 0.2,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXhDTO90Z0mOpUKE4wkzxD58wuDOI4OuSuJ6fAQKE0_kWjippnw1ezv9W0-mTKpz5wbyWs1PTmRbuLnDmOPj-Zj1Y4hof9qo59lYo-qfgxDnupIUfS8cl6jh738NykGZKcIy-DxwfLcipkB6ipjKYlXs2Kh8F8mva0RD0NkgJPme1FrfKoYfAK",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXhDTO90Z0mOpUKE4wkzxD58wuDOI4OuSuJ6fAQKE0_kWjippnw1ezv9W0-mTKpz5wbyWs1PTmRbuLnDmOPj-Zj1Y4hof9qo59lYo-qfgxDnupIUfS8cl6jh738NykGZKcIy-DxwfLcipkB6ipjKYlXs2Kh8F8mva0RD0NkgJPme1FrfKoYfAK",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "searXNG - PyPI",
+      "content": "15 set 2025 ... The legacy SSE transport is intentionally not implemented. It was superseded by Streamable HTTP in the 2025-03-26 MCP protocol revision and ...",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcTMreT79e7bM0cTHBGqLHb-U3dfDTDJeoA7oOYK7IrL40cButljybOn-ig",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        6
+      ],
+      "score": 0.16666666666666666,
+      "category": "general",
+      "url": "https://pypi.org/project/searXNG/",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "pypi.org",
+        "/project/searXNG/",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "searxng/CHANGELOG.rst at 292b73a3fc36059775e5fe21300d3d4cf2855a82 ...",
+      "content": "Engine fixes (pdbe, pubmed, gigablast, google, yacy, bing videos, microsoft academic) · \"All\" option is removed from languages · Minor UI changes",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/oZxjaul-q35E43_yj6akUWnk2Zb7F3Q2IL98fco4mUc/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9naXRl/YS56YWNseXMuY29t/L3phY2x5cy9zZWFy/eG5nLy0vc3VtbWFy/eS1jYXJk",
+      "publishedDate": null,
+      "pubdate": null,
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        6
+      ],
+      "score": 0.16666666666666666,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXhZrJRgVEU8dBeXT5D1_ncrL2bQQ1GYXMhe01KKgR7N71GZ_9Fnp18xDvjMk6MdXlNW8b0-usoF_laR0ts0vkJSxOUR138whNlVqdNQSZYpaE7bzhYIHW-RCL9y-jCd5OpJRjs5AHsInK0ELkTWJojrV3bpWJ6LlVT0lPlMNo9OkqWIbN7JdHeJ1w2b3sggknvl86MpnvR5lidQ5SoQuA7kkE_trJxKtnooh3hTKAWMNVyh-Zy4VwwDhnMw2BDQ",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXhZrJRgVEU8dBeXT5D1_ncrL2bQQ1GYXMhe01KKgR7N71GZ_9Fnp18xDvjMk6MdXlNW8b0-usoF_laR0ts0vkJSxOUR138whNlVqdNQSZYpaE7bzhYIHW-RCL9y-jCd5OpJRjs5AHsInK0ELkTWJojrV3bpWJ6LlVT0lPlMNo9OkqWIbN7JdHeJ1w2b3sggknvl86MpnvR5lidQ5SoQuA7kkE_trJxKtnooh3hTKAWMNVyh-Zy4VwwDhnMw2BDQ",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "SearXNG - ANAROQ",
+      "content": "SearXNG is a rolling release with date-sha image tags and no release notes: check the commit history between your tag and the target, especially commits ...",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcRNBofoirXMEuXsEun8p-ezVnnswAqnEKQ0_xnJTeT0pmZARiBdPDK0Xjg",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        7
+      ],
+      "score": 0.14285714285714285,
+      "category": "general",
+      "url": "https://anaroq.com/self-host/searxng",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "anaroq.com",
+        "/self-host/searxng",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "GitHub - Kerberos255/searxng-windows: Windows SearXNG deployment ...",
+      "content": "Pushing a semantic version tag such as v0.2.7 triggers the Release workflow.",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/4fwaOzLMjrJKEAx9bvZaihTONyjS3PtbqtLL52m92us/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9vcGVu/Z3JhcGguZ2l0aHVi/YXNzZXRzLmNvbS9m/MzZjODQ5ZTE2NDQ4/NWU3M2I4M2RkZjkw/ODEwMzhmM2Y4NmIz/NzQ0M2I5ZTFmY2I0/ODk4ZWNlMjdmZWE2/ZTAyL0tlcmJlcm9z/MjU1L3NlYXJ4bmct/d2luZG93cw",
+      "publishedDate": "2026-11-04T23:33:54",
+      "pubdate": "2026-11-04 23:33:54",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        7
+      ],
+      "score": 0.14285714285714285,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXhv4M4Pj7gDe3Wdbpvh8wXpUkfbpowgD5jhJi7ukPVsJdEOAbSMv7-NhxAorOEBffYZZBKl3ayhb5uTron2v2MJ4TV2lRe3s0YZBEHtY6bejgLtGdwH4iJaOaxG5K2-69__L1VrVSHpHfJZe8K9iA0pqlgxHF158hNBOkxoxyXLYylAM",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXhv4M4Pj7gDe3Wdbpvh8wXpUkfbpowgD5jhJi7ukPVsJdEOAbSMv7-NhxAorOEBffYZZBKl3ayhb5uTron2v2MJ4TV2lRe3s0YZBEHtY6bejgLtGdwH4iJaOaxG5K2-69__L1VrVSHpHfJZe8K9iA0pqlgxHF158hNBOkxoxyXLYylAM",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "SearXNG - Control Plane",
+      "content": "SearXNG is a privacy-respecting metasearch engine: it holds no index of its own, forwards each query to many upstream engines, and merges the results while ...",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcSnD5VOP94Hmf_bYZejupjVJp3e6d2c0ReIIOmRbHL0_o-xLovYxFCrcsvR",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        8
+      ],
+      "score": 0.125,
+      "category": "general",
+      "url": "https://docs.controlplane.com/template-catalog/templates/searxng",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "docs.controlplane.com",
+        "/template-catalog/templates/searxng",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "Releases · Start9Labs/searxng-startos",
+      "content": "Updated SearXNG to 2026.8.16. What's Changed: Updated the web client and Python dependencies.",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/46DHgTNlHgBmRe1c2OrCQ9R_LgokhflYEY02XmUswtI/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9vcGVu/Z3JhcGguZ2l0aHVi/YXNzZXRzLmNvbS85/NjUzODJjMzI5NGJh/OWJhMGEyNGQ5ZjNi/N2U0YWQ4ZTYzNDM0/ZjY2ZWVlNGEwZDBi/NTcyMmVhY2IxZDA4/OGIzL1N0YXJ0OUxh/YnMvc2VhcnhuZy1z/dGFydG9z",
+      "publishedDate": null,
+      "pubdate": null,
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        8
+      ],
+      "score": 0.125,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXh775zFK9Ca-UUiXnHK4Pkcy5v7kWD9mj7sYBZIAnFA4rehI-gjyKlRsNW-MQWd2kqvBA4TBaz4OEIXvOXJSQa3wkLyAcdxTLGu7q8CrwFnpo97_QDAXOgFVRheDCaby1mMLPGInQ9tTf0HjY25vaKItnCBUKyRUhupOR7Vg_IIDsv5zh1JJJgtgdCw",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXh775zFK9Ca-UUiXnHK4Pkcy5v7kWD9mj7sYBZIAnFA4rehI-gjyKlRsNW-MQWd2kqvBA4TBaz4OEIXvOXJSQa3wkLyAcdxTLGu7q8CrwFnpo97_QDAXOgFVRheDCaby1mMLPGInQ9tTf0HjY25vaKItnCBUKyRUhupOR7Vg_IIDsv5zh1JJJgtgdCw",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "v2026.12.1 - OpenClaw Docs",
+      "content": "12 ore fa ... ... SearXNG searchTavily. Agent coordination. Agent sendGoalSteerSub ... Releases/Release notes/v2026.12.1. Copy page. View as MarkdownView ...",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcSdLKSUuJoZepZbqVu0h4Ah-FI3M5WjXkxQzY1LA9Mk3vzlwcAMKWdR9Ho",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        9
+      ],
+      "score": 0.1111111111111111,
+      "category": "general",
+      "url": "https://docs.openclaw.ai/releases/2026.12.1",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "docs.openclaw.ai",
+        "/releases/2026.12.1",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "Releases · Dætalys / SearXNG · GitLab",
+      "content": "Teams and agents ship trusted software faster with GitLab, the intelligent orchestration platform with context and governance for the entire software…",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/SU9q5gPbCupXzUywAytpETQ-GLdiwoWK6V-3XZ9hQgc/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9naXRs/YWIuY29tL3VwbG9h/ZHMvLS9zeXN0ZW0v/cHJvamVjdC9hdmF0/YXIvNDcxNTI4NjIv/c2VhcngucG5n",
+      "publishedDate": null,
+      "pubdate": null,
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        10
+      ],
+      "score": 0.1,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXiY5eiHSW9Euht-7rjU5F0937FqfG9nRrxZgZpKy3GUMxLf98rP5kWdKSvnoHIZEfTDUxG7_GolM2osUEw7bEfHwye2bKbJRNE9W2EOc1HasQGEeHbcrY6X368-RijFSvSAtPOnbCMDpVrERVcd4Mq-oT96nc8Es31-a_YnyJLDIzxAs",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXiY5eiHSW9Euht-7rjU5F0937FqfG9nRrxZgZpKy3GUMxLf98rP5kWdKSvnoHIZEfTDUxG7_GolM2osUEw7bEfHwye2bKbJRNE9W2EOc1HasQGEeHbcrY6X368-RijFSvSAtPOnbCMDpVrERVcd4Mq-oT96nc8Es31-a_YnyJLDIzxAs",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "Changelog - n8n Docs",
+      "content": "Old-style release notes pages for 2.x, 1.x, and 0.x remain archived. Everything in the 2.x archive is covered by this changelog ...",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcR_YXR4hgMSvSvju3jsU_sSST1c0wBzsIHy8DpRrNCarbYvdo4pAiwUD1sp",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        11
+      ],
+      "score": 0.09090909090909091,
+      "category": "general",
+      "url": "https://docs.n8n.io/changelog",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "docs.n8n.io",
+        "/changelog",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "url": "https://searx.mediapipe.de/",
+      "title": "Mediapipe - Ugabuga",
+      "content": "searx - a privacy-respecting, hackable metasearch engine Powered by searx - 1.1.0 - a privacy-respecting, hackable metasearch …Read more",
+      "engine": "bing",
+      "template": "default.html",
+      "parsed_url": [
+        "https",
+        "searx.mediapipe.de",
+        "/",
+        "",
+        "",
+        ""
+      ],
+      "img_src": "",
+      "thumbnail": "",
+      "priority": "",
+      "engines": [
+        "bing"
+      ],
+      "positions": [
+        9
+      ],
+      "score": 0.1111111111111111,
+      "category": "general",
+      "publishedDate": null,
+      "iframe_src": null
+    },
+    {
+      "template": "default.html",
+      "title": "SearXNG maintenance - SearXNG Documentation (2026.9.5+c7f3080aa)",
+      "content": "Migrate and stay tuned! Bot protection has been switched from filtron to SearXNG’s limiter, this requires a Valkey database.",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "",
+      "publishedDate": null,
+      "pubdate": null,
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        9
+      ],
+      "score": 0.1111111111111111,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXiIYCkt3wzI0NB3DnyXIe4N15pKAPsT2gvr1IbEnfHZj5PNYZA9QYG0cD1f2UMKwgIMaWD_J0TyRzPFT3X-7dK08pgJr482DMDEQN_5cjzB4G975Jy-um-MNLhAd59V0KxS-0WcmFg0ItOYpTpEmcrYLSw_ChEWLFawWOSICmav-bzl3iVpIC",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXiIYCkt3wzI0NB3DnyXIe4N15pKAPsT2gvr1IbEnfHZj5PNYZA9QYG0cD1f2UMKwgIMaWD_J0TyRzPFT3X-7dK08pgJr482DMDEQN_5cjzB4G975Jy-um-MNLhAd59V0KxS-0WcmFg0ItOYpTpEmcrYLSw_ChEWLFawWOSICmav-bzl3iVpIC",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "url": "https://paulgo.io/",
+      "title": "PaulGO - SearXNG",
+      "content": "Powered by SearXNG - 2026.12.3+44427d4a8 — a privacy-respecting, open metasearch engine Source code | Issue tracker | …Read more",
+      "engine": "bing",
+      "template": "default.html",
+      "parsed_url": [
+        "https",
+        "paulgo.io",
+        "/",
+        "",
+        "",
+        ""
+      ],
+      "img_src": "",
+      "thumbnail": "",
+      "priority": "",
+      "engines": [
+        "bing"
+      ],
+      "positions": [
+        10
+      ],
+      "score": 0.1,
+      "category": "general",
+      "publishedDate": null,
+      "iframe_src": null
+    },
+    {
+      "template": "default.html",
+      "title": "Release Notes — Feynman Docs",
+      "content": "feynman/agent/web-search.json . A SearXNG instance on your own machine now works without opening every local service to page fetches. v0.5.46 - 2026-10 ...",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        16
+      ],
+      "score": 0.0625,
+      "category": "general",
+      "url": "https://www.feynman.is/docs/reference/releases/",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "www.feynman.is",
+        "/docs/reference/releases/",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "searxng_extra/update/ - SearXNG Documentation (2026.9.5+c7f3080aa)",
+      "content": "Scripts to update static data in git://searx/data/",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "",
+      "publishedDate": null,
+      "pubdate": null,
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        17
+      ],
+      "score": 0.058823529411764705,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXkF4w1bjH_k_I7xko9WbDloFczrTnoWwBsWO1j_CaCldJun_NKdyhBi0cZfmC45R1MPHRK8iE8pz7U-U53SoSmSfnUyylfE9kA6xjYNIbRPH3iz-i_AgCUPZ2OZRgWm-6N_UmIJJUc0o2cazjpYuR7DyBhvj8MVbdR_1D-M3zcIchNHAjwBRCGv0jBQ",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXkF4w1bjH_k_I7xko9WbDloFczrTnoWwBsWO1j_CaCldJun_NKdyhBi0cZfmC45R1MPHRK8iE8pz7U-U53SoSmSfnUyylfE9kA6xjYNIbRPH3iz-i_AgCUPZ2OZRgWm-6N_UmIJJUc0o2cazjpYuR7DyBhvj8MVbdR_1D-M3zcIchNHAjwBRCGv0jBQ",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "SearXNG - Open WebUI",
+      "content": "Release Notes · About · Sovereign AI · Report a Vulnerability / Responsible Disclosure. Analytics preferences. Allow optional analytics to help us improve our ...",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        18
+      ],
+      "score": 0.05555555555555555,
+      "category": "general",
+      "url": "https://docs.openwebui.com/features/chat-conversations/web-search/providers/searxng/",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "docs.openwebui.com",
+        "/features/chat-conversations/web-search/providers/searxng/",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "SearXNG Documentation (2026.12.3+e4b326b57)",
+      "content": "Search without being tracked · SearXNG is a free internet metasearch engine which aggregates results from up to 261 search services. Users are neither tracked nor profiled.",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "",
+      "publishedDate": null,
+      "pubdate": null,
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        19
+      ],
+      "score": 0.05263157894736842,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXks5Xiq7Y-2HaK7DEoKqT_l4Hx_0FEZHphQgTkMyXwpqtkjAvW3MAgkThARROzNv5dY3y3Y9yrvjY_GcwjdDuY4ZiD8ItQC6Q6P7LOdI71HyxJsEMgYZA0bJ3Vgta6AkyDjGCssIEeaHO2uw2Zw0",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXks5Xiq7Y-2HaK7DEoKqT_l4Hx_0FEZHphQgTkMyXwpqtkjAvW3MAgkThARROzNv5dY3y3Y9yrvjY_GcwjdDuY4ZiD8ItQC6Q6P7LOdI71HyxJsEMgYZA0bJ3Vgta6AkyDjGCssIEeaHO2uw2Zw0",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "Releases · JamePeng/searxng_search",
+      "content": "Retry Attempts: The init method now accepts a retries parameter (defaulting to 3), allowing the client to automatically re-attempt failed HTTP requests.",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/CQTSLKEPkEY879kSyDFuZsnfnvoCeQ868lwTfRlXSf8/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9vcGVu/Z3JhcGguZ2l0aHVi/YXNzZXRzLmNvbS8x/YTg2YWM3YmJjZTYy/N2YyNGMxNmEzN2Ez/MzQ5YTZlZThmNTNi/NmZlMWVkNzI0ZjU0/MWMxMmQ2MjQ5ODVi/OGRiL0phbWVQZW5n/L3NlYXJ4bmdfc2Vh/cmNo",
+      "publishedDate": null,
+      "pubdate": null,
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        11
+      ],
+      "score": 0.09090909090909091,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXius3_ldi9J1h56VeCfeqMZ2U89KbRw-_vcXZ2Ez8H0MuthbnuIMTL3_ckLk1kgOiZIalw5ZsaS84CEfEecvybKSXpFdQoIG3QaXSvSfsJMt6Ubg8IzU-7aTU5hbPLv4677zIo2QqDZQc-tPyOxaMTseoaDoEf3rfOP5d7VcXnqaEGc-1Q6V4AA",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXius3_ldi9J1h56VeCfeqMZ2U89KbRw-_vcXZ2Ez8H0MuthbnuIMTL3_ckLk1kgOiZIalw5ZsaS84CEfEecvybKSXpFdQoIG3QaXSvSfsJMt6Ubg8IzU-7aTU5hbPLv4677zIo2QqDZQc-tPyOxaMTseoaDoEf3rfOP5d7VcXnqaEGc-1Q6V4AA",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "Release Notes - Onyx Documentation",
+      "content": "Our GitHub Releases page has the full list of changes and bug fixes for each release. v4.9.0. New FeaturesDeployment ChangesBug Fixes. October 7th ...",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcSLXCRb4FBjRBbPrjeTXi1dwTBtCJoKpOxDHdyGh-HVDMsTP7xp_XArSyk",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        12
+      ],
+      "score": 0.08333333333333333,
+      "category": "general",
+      "url": "https://docs.onyx.app/changelog",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "docs.onyx.app",
+        "/changelog",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "Searx vs SearXNG: is Searx dead? · SSD Nodes",
+      "content": "Searx has taken no code commit since 2023 and SearXNG carries the project now.",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/swcwTBh3WWFiybpHE6csRyrU_8uf__W2NUd5jnp1P_M/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly93d3cu/c3Nkbm9kZXMuY29t/L2xlYXJuL2Fzc2V0/cy9vZy1kZWZhdWx0/LnBuZw",
+      "publishedDate": "2026-10-18T00:00:00",
+      "pubdate": "2026-10-18 00:00:00",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        12
+      ],
+      "score": 0.08333333333333333,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXi6pmPEtny8V0FUSu1SHGUw6OCR4BV3poSUfz3QiFNRDrnag2edBI8oBLm12KuwoDzyDo_5qZpEgj_VFVhM2AieCcpdk1qvjGfdKSvejqWObXp62odEHW9OiFqBA_JOZhHgas5wyFoO2ePrgJ079KaNRHmVkEXABhCySmXMtc-zNDBcMH",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXi6pmPEtny8V0FUSu1SHGUw6OCR4BV3poSUfz3QiFNRDrnag2edBI8oBLm12KuwoDzyDo_5qZpEgj_VFVhM2AieCcpdk1qvjGfdKSvejqWObXp62odEHW9OiFqBA_JOZhHgas5wyFoO2ePrgJ079KaNRHmVkEXABhCySmXMtc-zNDBcMH",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "SearXNG Public — MCP server | explainx.ai",
+      "content": "13 apr 2026 ... According to our notes, SearXNG Public benefits from clear Model ... daily AI newsstate of AI — live resultsblogreleasespromptsgeneratorsresource ...",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcTo6JpBZ62wOb8ky8959CMXjZ0yjqbnLk7QSnKBTX_ALWL-WmhIjIdElTdu",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        13
+      ],
+      "score": 0.07692307692307693,
+      "category": "general",
+      "url": "https://explainx.ai/mcp-servers/searxng-public",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "explainx.ai",
+        "/mcp-servers/searxng-public",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "SearXNG - Wikipedia",
+      "content": "SearXNG is a metasearch engine forked from the discontinued searX.",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/FaKxKV-QVDiTsVWGbbd1bs0cdMIs_D1pmqDBVRiOvtk/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvY29tbW9ucy9l/L2ViL1NlYXJYTkdf/SG9tZXBhZ2VfU2Ny/ZWVuc2hvdC5wbmc_/dXRtX3NvdXJjZT1l/bi53aWtpcGVkaWEu/b3JnJnV0bV9jYW1w/YWlnbj1pbmRleCZ1/dG1fY29udGVudD1v/cmlnaW5hbA",
+      "publishedDate": "2026-12-03T02:53:50",
+      "pubdate": "2026-12-03 02:53:50",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        13
+      ],
+      "score": 0.07692307692307693,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXjGcxyxFfCaNkV7xJFPZpXiEra8EhlLkLwRQ9z7fA64tvHL_5zi5yRmmlpRJYUgdHz5sjQwRsIj6mpKXkoikffSIE7SoxEs8LoVjfzbkaflp4ETHcrMobERtg8Qw8EChA_N2aOB_xDQd86LNAEa_JGzlr8t45shVPmw8",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXjGcxyxFfCaNkV7xJFPZpXiEra8EhlLkLwRQ9z7fA64tvHL_5zi5yRmmlpRJYUgdHz5sjQwRsIj6mpKXkoikffSIE7SoxEs8LoVjfzbkaflp4ETHcrMobERtg8Qw8EChA_N2aOB_xDQd86LNAEa_JGzlr8t45shVPmw8",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "Local Deep Research: Open-Source Tools Compared (2026) - VDF.AI",
+      "content": "14 nov 2026 ... ... release pages and project documentation as they stood on 14 November 2026. Local Deep Research repository, v2.0.0 release notes, SearXNG set ...",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcTp1q06xStVwpIQszkCRF2pOn-YRlJMU3FU7_Lr1aS7ORcks7XKF-haMBF0",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        14
+      ],
+      "score": 0.07142857142857142,
+      "category": "general",
+      "url": "https://vdf.ai/blog/local-deep-research/",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "vdf.ai",
+        "/blog/local-deep-research/",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "searxng/searxng Announcements · Discussions",
+      "content": "You must be logged in to vote 📣 SearXNG has upgrade the installation and update procedures return42 announced Jul 23, 2022 in Announcements @return42…",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/pGodafsN1HNrDVwP-CP9iFFtIBGmxAFOTDo09RwYVXQ/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9vcGVu/Z3JhcGguZ2l0aHVi/YXNzZXRzLmNvbS9j/OGI0MGUyNmE5NzA2/ZDhkMTE4OTZkZTg0/NzQ1YmI3ZDVlMzBj/YzgzNmEyODUxZWVl/MTc5OTkxNzNlZGJm/ZWUxL3NlYXJ4bmcv/c2VhcnhuZw",
+      "publishedDate": null,
+      "pubdate": null,
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        14
+      ],
+      "score": 0.07142857142857142,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXjbYzK7c5cdCBsMaht13LW_nXYqfzB8wFdAWRXMQKEc7OhPITqq3RqlPe36iLwArrcby9YvMuDeuxXTyJhi_BKXZuOIYzAxSDg7xV26ruAiqPg9whYq2XX684Uq2WSOxj-hq2d1z_KSCE4ft4GRS3Rxaiz1roPW6ksK6g2eUgTs7PbDosC1Nl7Tk_QK4vDvdFt6u_KANL-A2JIosH",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXjbYzK7c5cdCBsMaht13LW_nXYqfzB8wFdAWRXMQKEc7OhPITqq3RqlPe36iLwArrcby9YvMuDeuxXTyJhi_BKXZuOIYzAxSDg7xV26ruAiqPg9whYq2XX684Uq2WSOxj-hq2d1z_KSCE4ft4GRS3Rxaiz1roPW6ksK6g2eUgTs7PbDosC1Nl7Tk_QK4vDvdFt6u_KANL-A2JIosH",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "SearXNG Bridge - Awesome MCP Servers",
+      "content": "Note: Use HOST=0.0.0.0 when running inside containers to allow external ... npm run release:patch # Bump patch version (0.11.x) npm run release:minor ...",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcSxKnRJYDc71gxT4o5CzaSzI2GniIhhvdGd7J7SOhLo3TO6TUU10YpFnkG2",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        15
+      ],
+      "score": 0.06666666666666667,
+      "category": "general",
+      "url": "https://mcpservers.org/servers/nitish-raj/searxng-mcp-bridge",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "mcpservers.org",
+        "/servers/nitish-raj/searxng-mcp-bridge",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "GitHub - searxng/searxng: SearXNG is a free internet metasearch ...",
+      "content": "SearXNG is a free internet metasearch engine which aggregates results from various search services and databases. Users are neither tracked nor profiled.",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/QGMXdj8y7WFdU4jLRv55G_sYqU5YW27ILENkx1uvTPA/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9vcGVu/Z3JhcGguZ2l0aHVi/YXNzZXRzLmNvbS9h/MDg5NmM5OWU0ZDEw/OWU5MzBmZTgwNmJm/ZTEyZTY2ZWM3MzM0/MTQyOWI1ZjI1MTE5/NGQyN2ZkMzJhMjhl/ZTM5L3NlYXJ4bmcv/c2VhcnhuZw",
+      "publishedDate": null,
+      "pubdate": null,
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        15
+      ],
+      "score": 0.06666666666666667,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXjuaBQcmvGzT1XMiGDdVXfEsubSLDuAgFisVwRFMM2WuTibHcK5vevDOTHZXQsL6b_lKUikJvIffOfSOKEGRBvK9FCtaEiq2p-BslIMM6K7rJnLnFXoXoeXC4rMSr0HFSbj05coiCecVuMiWwZugqPV7-3FFJJAA",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXjuaBQcmvGzT1XMiGDdVXfEsubSLDuAgFisVwRFMM2WuTibHcK5vevDOTHZXQsL6b_lKUikJvIffOfSOKEGRBvK9FCtaEiq2p-BslIMM6K7rJnLnFXoXoeXC4rMSr0HFSbj05coiCecVuMiWwZugqPV7-3FFJJAA",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "SearXNG Review: Self-Hosted Search Backend for Local LLMs",
+      "content": "Maintenance: a rolling release whose commits and container builds are as recent as 24 October 2026; the repository has no GitHub…",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/9wGKHUz676Y52zcjh-tpsSae_Zssvplb8IjBJpw84-U/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly93d3cu/cHJvbXB0cXVvcnVt/LmNvbS9pbWFnZXMv/c2VhcnhuZy1yZXZp/ZXctaGVyby1lbi53/ZWJw",
+      "publishedDate": "2026-10-24T00:00:00",
+      "pubdate": "2026-10-24 00:00:00",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        16
+      ],
+      "score": 0.0625,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXj7kN84gqSkMiXyG6slxmPgGqYm6bLAeDxuF8j7Q7hbUUIo4D-LjnUiYV90HxAO2vc9n-PEapag0K0E25nBuUZBXT7yPYwxlOD0KjjBY8CofvYpQrda510n2XCVvvcRY0B9gzV_KiWmpeqlWtmGdB7GOHzmgzaa0EK9CO4TvFAQ9m5CgNdkuo9m4PqfbYPVQA",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXj7kN84gqSkMiXyG6slxmPgGqYm6bLAeDxuF8j7Q7hbUUIo4D-LjnUiYV90HxAO2vc9n-PEapag0K0E25nBuUZBXT7yPYwxlOD0KjjBY8CofvYpQrda510n2XCVvvcRY0B9gzV_KiWmpeqlWtmGdB7GOHzmgzaa0EK9CO4TvFAQ9m5CgNdkuo9m4PqfbYPVQA",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "Changelog - Chatbox Help Center: Guides and FAQs",
+      "content": "New chat bubble mode for a more natural conversation experience · Unified model list that automatically fetches the latest model information from all providers ...",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcRLT2AcN0RRX-7TVVm5EvCSuwzwLwQv11lngXiRQv3XsdW061YHbhkWwIiu",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        17
+      ],
+      "score": 0.058823529411764705,
+      "category": "general",
+      "url": "https://chatboxai.app/en/help-center/changelog",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "chatboxai.app",
+        "/en/help-center/changelog",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "searxng/searxng on Docker Hub | Release Alert",
+      "content": "Latest releases for searxng/searxng on Docker Hub. · Latest version: 2026.8.29-d226b78bc, last published: August 29, 2026",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/4mOmpnFs93dm_2fmT1DCaYc5zLhhUwH31VUOIyc9pSU/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9yZWxl/YXNlYWxlcnQuZGV2/L29nL3Byb2plY3Qv/ZG9ja2VyaHViL3Nl/YXJ4bmcvc2Vhcnhu/Zy5wbmc_dj0yMDI2/LjguMjktZDIyNmI3/OGJj",
+      "publishedDate": null,
+      "pubdate": null,
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        18
+      ],
+      "score": 0.05555555555555555,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXka1qvbWlYI09BheG5iyUL2U3PRL7bb0pOs2NBSQFLyCYcpuyQAeWAaFOA11x4V4U0sBz_U50hS94bqf3jv1-6opz-u9jkrZRvaH1Y9GD37h2OwTYmlx7dUxUBp_cmT0tfuBipXTnPcI-UaPE5_EU8dFUc_cluHmlq3VhFtFtKYyBFw6z7awM",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXka1qvbWlYI09BheG5iyUL2U3PRL7bb0pOs2NBSQFLyCYcpuyQAeWAaFOA11x4V4U0sBz_U50hS94bqf3jv1-6opz-u9jkrZRvaH1Y9GD37h2OwTYmlx7dUxUBp_cmT0tfuBipXTnPcI-UaPE5_EU8dFUc_cluHmlq3VhFtFtKYyBFw6z7awM",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "SearXNG Search API with LiteLLM: Self-Hosted",
+      "content": "Note: SearXNG returns a fixed number of results per page (~20 by default) and ... New model support, product launches, and release notes, in your inbox.",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcRrmJdZNPcW6-QMaZktYfBNiN2nulw_H-m1NU0eRXzPqx8BwsAPlKwDe2pf",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        19
+      ],
+      "score": 0.05263157894736842,
+      "category": "general",
+      "url": "https://docs.litellm.ai/docs/search/searxng",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "docs.litellm.ai",
+        "/docs/search/searxng",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "pi-web-toolkit · Packages - Pi coding agent",
+      "content": "30 giu 2026 ... ./install.sh --yes --auto-searxng local-docker --searxng-port 8080 --no-firecrawl ... Changelog — Release history and migration notes.",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcR218zcyJnzspCr3X3ubPsqz8ghDIuWDE4QXBCFrV5Lv5dv9CQi5a9fYbw",
+      "publishedDate": null,
+      "pubdate": "",
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "google cse"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        20
+      ],
+      "score": 0.05,
+      "category": "general",
+      "url": "https://pi.dev/packages/pi-web-toolkit",
+      "engine": "google cse",
+      "parsed_url": [
+        "https",
+        "pi.dev",
+        "/packages/pi-web-toolkit",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "template": "default.html",
+      "title": "zaclys/searxng: SearXNG is a free internet metasearch engine which ...",
+      "content": "tests · [fix] calculator: use locale from UI (not from selected language) · 2024-10-28 15:53:57 +01:00",
+      "img_src": "",
+      "iframe_src": "",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/oZxjaul-q35E43_yj6akUWnk2Zb7F3Q2IL98fco4mUc/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9naXRl/YS56YWNseXMuY29t/L3phY2x5cy9zZWFy/eG5nLy0vc3VtbWFy/eS1jYXJk",
+      "publishedDate": null,
+      "pubdate": null,
+      "length": null,
+      "views": "",
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        20
+      ],
+      "score": 0.05,
+      "category": "general",
+      "url": "http:///go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXk_9vIN5gOTYXD8Y59g-xXb9MNfYdxJU4J7_a2IJxk8hzWuOrAepCUl5d0PT6ohnOobVzciMMzEvCor1R0AJUPdaBoH2Z7Y1z613AukWHz6npuXIZNpGFKDh2WqZ6WQykGFxwhJAfiFZSymjFHbCvckgPd4FXwSSK4FtXQs78-Zk1CgG8WrARiy8vGv2J-aGCLaFcnhdSdhCSiQWYJ2nO6hLvOrzAypWFtSGtIuidKgE",
+      "engine": "brave",
+      "parsed_url": [
+        "http",
+        "",
+        "/go/v1/AWyfpxXqjIRaaxL1FAEmMyMq1tKGg59cOZW13uCXk_9vIN5gOTYXD8Y59g-xXb9MNfYdxJU4J7_a2IJxk8hzWuOrAepCUl5d0PT6ohnOobVzciMMzEvCor1R0AJUPdaBoH2Z7Y1z613AukWHz6npuXIZNpGFKDh2WqZ6WQykGFxwhJAfiFZSymjFHbCvckgPd4FXwSSK4FtXQs78-Zk1CgG8WrARiy8vGv2J-aGCLaFcnhdSdhCSiQWYJ2nO6hLvOrzAypWFtSGtIuidKgE",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "title": "Private Searching at Home: SearXNG Installation & Setup - YouTube",
+      "content": "Learn how to install SearXNG using Docker and Dockge for a private, self-hosted metasearch engine in your homelab. This tutorial covers the complete configur...",
+      "img_src": "",
+      "iframe_src": "https://www.youtube-nocookie.com/embed/5vNegD0Lgt4",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/s7c_Oby08e6jZecifRpBiWiErls1ahUTN0nXjJdKFcI/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9pLnl0/aW1nLmNvbS92aS81/dk5lZ0QwTGd0NC9t/YXhyZXNkZWZhdWx0/LmpwZw",
+      "publishedDate": "2026-04-04T00:00:00",
+      "pubdate": "2026-04-04 00:00:00",
+      "length": "09:04",
+      "views": null,
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        21
+      ],
+      "score": 0.047619047619047616,
+      "category": "general",
+      "template": "videos.html",
+      "url": "https://www.youtube.com/watch?v=5vNegD0Lgt4",
+      "engine": "brave",
+      "parsed_url": [
+        "https",
+        "www.youtube.com",
+        "/watch",
+        "",
+        "v=5vNegD0Lgt4",
+        ""
+      ]
+    },
+    {
+      "title": "Private Internet Searches with SearXNG - YouTube",
+      "content": "SearXNG is a privacy first, meta search engine that prevents search companies from profiling you. You have full control over what search engines are used and...",
+      "img_src": "",
+      "iframe_src": "https://www.youtube-nocookie.com/embed/SlqGDoXPazY",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/gi09Ntqu5NgeDFRsxItXjCwXeQ7pdEBN1eVw932LPSA/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9pLnl0/aW1nLmNvbS92aS9T/bHFHRG9YUGF6WS9t/YXhyZXNkZWZhdWx0/LmpwZw",
+      "publishedDate": "2025-02-12T00:00:00",
+      "pubdate": "2025-02-12 00:00:00",
+      "length": "16:04",
+      "views": null,
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        22
+      ],
+      "score": 0.045454545454545456,
+      "category": "general",
+      "template": "videos.html",
+      "url": "https://www.youtube.com/watch?v=SlqGDoXPazY",
+      "engine": "brave",
+      "parsed_url": [
+        "https",
+        "www.youtube.com",
+        "/watch",
+        "",
+        "v=SlqGDoXPazY",
+        ""
+      ]
+    },
+    {
+      "title": "SearXNG: Your Private Search Engine - Docker Tutorial",
+      "content": "",
+      "img_src": "",
+      "iframe_src": "https://www.youtube-nocookie.com/embed/UBLypfM9U-g",
+      "audio_src": "",
+      "thumbnail": "https://imgs.search.brave.com/nL-urU5CGADahhdTA-9JCVmecqcJ1IG1WmY1kRF6V-4/rs:fit:200:200:1:0/g:ce/aHR0cHM6Ly9pLnl0/aW1nLmNvbS92aS9V/Qkx5cGZNOVUtZy9t/YXhyZXNkZWZhdWx0/LmpwZw",
+      "publishedDate": null,
+      "pubdate": null,
+      "length": "19:48",
+      "views": null,
+      "author": "",
+      "metadata": "",
+      "priority": "",
+      "engines": [
+        "brave"
+      ],
+      "open_group": false,
+      "close_group": false,
+      "positions": [
+        23
+      ],
+      "score": 0.043478260869565216,
+      "category": "general",
+      "template": "videos.html",
+      "url": "https://www.youtube.com/watch?v=UBLypfM9U-g",
+      "engine": "brave",
+      "parsed_url": [
+        "https",
+        "www.youtube.com",
+        "/watch",
+        "",
+        "v=UBLypfM9U-g",
+        ""
+      ]
+    }
+  ],
+  "answers": [],
+  "corrections": [],
+  "infoboxes": [],
+  "suggestions": [
+    "searxng android",
+    "searxng releases list",
+    "searxng install",
+    "searxng api",
+    "searxng instances",
+    "searxng github",
+    "searxng-docker-compose",
+    "searxng api base url",
+    "searxng-docker",
+    "searx link"
+  ],
+  "unresponsive_engines": []
+}
