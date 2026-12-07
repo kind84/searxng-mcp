@@ -1,5 +1,11 @@
 const log = std.log.scoped(.search);
 const searxng = @embedFile("./testdata/searxng.json");
+const timeout_s: i64 = 15;
+
+const Race = union(enum) {
+    fetch: std.http.Client.FetchError!std.http.Client.FetchResult,
+    timeout: std.Io.Cancelable!void,
+};
 
 fn validCharFn(c: u8) bool {
     return switch (c) {
@@ -43,12 +49,38 @@ pub fn search(
     u.path = .{ .percent_encoded = path };
     u.query = .{ .percent_encoded = q };
 
-    // TODO: add timeout
-    const res = try http.fetch(.{
-        .location = .{ .uri = u },
-        .method = std.http.Method.GET,
-        .response_writer = &w.writer,
+    var slots: [2]Race = undefined;
+    var select: std.Io.Select(Race) = .init(io, &slots);
+    defer select.cancelDiscard();
+
+    try select.concurrent(.fetch, std.http.Client.fetch, .{
+        &http,
+        .{
+            .location = .{ .uri = u },
+            .method = .GET,
+            .response_writer = &w.writer,
+        },
     });
+    try select.concurrent(.timeout, std.Io.Timeout.sleep, .{
+        .{
+            .duration = .{
+                .raw = .fromSeconds(timeout_s),
+                .clock = .awake,
+            },
+        },
+        io,
+    });
+
+    const res = switch (try select.await()) {
+        .fetch => |r_u| if (r_u) |r| r else |err| {
+            log.warn("request failed with error: {}", .{err});
+            return err;
+        },
+        .timeout => {
+            log.warn("request failed with timeout ({d}s)", .{timeout_s});
+            return error.Timeout;
+        },
+    };
 
     const res_str = try w.toOwnedSlice();
     defer a.free(res_str);
