@@ -4,13 +4,21 @@ const default_protocol_version = "2025-11-25";
 const default_count = 5;
 const server_info = types.ServerInfo{ .name = "searxng", .version = "0.1" };
 
-const searchFunc = *const fn (a: std.mem.Allocator, io: std.Io, query: []const u8, count: u8, diagnostics: *Diagnostics) anyerror![]const u8;
+const searchFunc = *const fn (
+    a: std.mem.Allocator,
+    io: std.Io,
+    query: []const u8,
+    count: u8,
+    search_uri: std.Uri,
+    diagnostics: *Diagnostics,
+) anyerror![]const u8;
 
 pub fn serve(
     a: std.mem.Allocator,
     io: std.Io,
     in: *std.Io.Reader,
     out: *std.Io.Writer,
+    search_uri: std.Uri,
     searchFn: searchFunc,
 ) !void {
     while (true) {
@@ -78,7 +86,7 @@ pub fn serve(
             continue;
         }
 
-        handle(a, io, out, method, id, obj.get("params"), searchFn) catch |err| switch (err) {
+        handle(a, io, out, method, id, obj.get("params"), search_uri, searchFn) catch |err| switch (err) {
             error.InvalidParams => {
                 log.warn("invalid params: {}", .{err});
                 try errorAnswer(out, id, types.Error{ .code = -32602, .message = "Invalid params" });
@@ -109,13 +117,14 @@ fn handle(
     method: []const u8,
     id: std.json.Value,
     params: ?std.json.Value,
+    search_uri: std.Uri,
     searchFn: searchFunc,
 ) !void {
     switch (std.meta.stringToEnum(types.RpcMethod, method) orelse return error.UnknownMethod) {
         .initialize => try initialize(params, id, out),
         .ping => try resultAnswer(struct {}, .{}, id, out),
         .@"tools/list" => try toolsList(id, out),
-        .@"tools/call" => try toolsCall(a, io, params, id, out, searchFn),
+        .@"tools/call" => try toolsCall(a, io, params, id, out, search_uri, searchFn),
         else => return error.UnknownMethod,
     }
 }
@@ -161,6 +170,7 @@ fn toolsCall(
     params_val: ?std.json.Value,
     id: std.json.Value,
     out: *std.Io.Writer,
+    search_uri: std.Uri,
     searchFn: searchFunc,
 ) !void {
     const params = switch (params_val orelse .null) {
@@ -238,7 +248,7 @@ fn toolsCall(
     };
 
     var diagnostics = Diagnostics{};
-    const result = searchFn(a, io, query, count, &diagnostics) catch |err| switch (err) {
+    const result = searchFn(a, io, query, count, search_uri, &diagnostics) catch |err| switch (err) {
         error.NoResults => {
             const msg = try a.print("No results for: {s}", .{query});
             defer a.free(msg);
@@ -311,21 +321,22 @@ fn errorAnswer(out: *std.Io.Writer, id: ?std.json.Value, err: types.Error) !void
     try out.flush();
 }
 
-pub fn mockSearch(a: std.mem.Allocator, _: std.Io, query: []const u8, count: u8, _: *Diagnostics) ![]const u8 {
+pub fn mockSearch(a: std.mem.Allocator, _: std.Io, query: []const u8, count: u8, _: std.Uri, _: *Diagnostics) ![]const u8 {
     return a.print("{s}: {d}", .{ query, count });
 }
 
-pub fn failingSearch(_: std.mem.Allocator, _: std.Io, _: []const u8, _: u8, _: *Diagnostics) ![]const u8 {
+pub fn failingSearch(_: std.mem.Allocator, _: std.Io, _: []const u8, _: u8, _: std.Uri, _: *Diagnostics) ![]const u8 {
     return error.Boom;
 }
 
-pub fn badStatusSearch(_: std.mem.Allocator, _: std.Io, _: []const u8, _: u8, d: *Diagnostics) ![]const u8 {
+pub fn badStatusSearch(_: std.mem.Allocator, _: std.Io, _: []const u8, _: u8, _: std.Uri, d: *Diagnostics) ![]const u8 {
     d.status_code = .teapot;
     return error.BadStatus;
 }
 
 test "serve" {
     std.testing.log_level = .err;
+    const foo_uri = std.Uri{ .scheme = "foo" };
 
     var r: std.Io.Reader = .fixed(
         \\{banana
@@ -349,7 +360,7 @@ test "serve" {
     var buf: [1 << 12]u8 = undefined;
     var w: std.Io.Writer = .fixed(&buf);
 
-    try serve(std.testing.allocator, std.testing.io, &r, &w, mockSearch);
+    try serve(std.testing.allocator, std.testing.io, &r, &w, foo_uri, mockSearch);
 
     try std.testing.expectEqualStrings(
         \\{"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"Parse error"}}
@@ -372,13 +383,14 @@ test "serve" {
 }
 
 test "serve, search failure" {
+    const foo_uri = std.Uri{ .scheme = "foo" };
     var r: std.Io.Reader = .fixed(
         \\{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search","arguments":{"query":"searxng release notes","count":3}}}
     );
     var buf: [1 << 12]u8 = undefined;
     var w: std.Io.Writer = .fixed(&buf);
 
-    try serve(std.testing.allocator, std.testing.io, &r, &w, failingSearch);
+    try serve(std.testing.allocator, std.testing.io, &r, &w, foo_uri, failingSearch);
 
     try std.testing.expectEqualStrings(
         \\{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"SearXNG request failed: Boom"}],"isError":true}}
@@ -387,13 +399,14 @@ test "serve, search failure" {
 }
 
 test "serve, search bad status code" {
+    const foo_uri = std.Uri{ .scheme = "foo" };
     var r: std.Io.Reader = .fixed(
         \\{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search","arguments":{"query":"searxng release notes","count":3}}}
     );
     var buf: [1 << 12]u8 = undefined;
     var w: std.Io.Writer = .fixed(&buf);
 
-    try serve(std.testing.allocator, std.testing.io, &r, &w, badStatusSearch);
+    try serve(std.testing.allocator, std.testing.io, &r, &w, foo_uri, badStatusSearch);
 
     try std.testing.expectEqualStrings(
         \\{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"SearXNG request returned status code 418: I'm a teapot"}],"isError":true}}

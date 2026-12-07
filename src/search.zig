@@ -8,7 +8,14 @@ fn validCharFn(c: u8) bool {
     };
 }
 
-pub fn search(a: std.mem.Allocator, io: std.Io, query: []const u8, count: u8, diagnostics: *Diagnostics) ![]const u8 {
+pub fn search(
+    a: std.mem.Allocator,
+    io: std.Io,
+    query: []const u8,
+    count: u8,
+    search_uri: std.Uri,
+    diagnostics: *Diagnostics,
+) ![]const u8 {
     var http = std.http.Client{
         .allocator = a,
         .io = io,
@@ -22,12 +29,21 @@ pub fn search(a: std.mem.Allocator, io: std.Io, query: []const u8, count: u8, di
     defer buf.deinit();
     try percentEncode(&buf.writer, query);
 
-    var u = try std.Uri.parse("http://192.168.1.7:8888/search");
+    var u = search_uri;
+
     const q = try a.print("q={s}&format=json", .{buf.written()});
     defer a.free(q);
 
+    const base_path = switch (search_uri.path) {
+        .raw, .percent_encoded => |s| std.mem.trimEnd(u8, s, "/"),
+    };
+    const path = try a.print("{s}/search", .{base_path});
+    defer a.free(path);
+
+    u.path = .{ .percent_encoded = path };
     u.query = .{ .percent_encoded = q };
 
+    // TODO: add timeout
     const res = try http.fetch(.{
         .location = .{ .uri = u },
         .method = std.http.Method.GET,
@@ -120,6 +136,8 @@ fn formatResponse(a: std.mem.Allocator, res_str: []const u8, count: u8) ![]const
 }
 
 test "formatResponse" {
+    std.testing.log_level = .err;
+
     // Real searxng response.
     try testFormatResponse(searxng, 3,
         \\1. SearXNG

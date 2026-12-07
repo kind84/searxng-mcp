@@ -4,7 +4,32 @@ pub fn main(init: std.process.Init) !void {
     var stdin = std.Io.File.stdin().reader(init.io, &read_buf);
     var stdout = std.Io.File.stdout().writer(init.io, &write_buf);
 
-    try serve(init.gpa, init.io, &stdin.interface, &stdout.interface, search);
+    const search_url = init.environ_map.get("SEARXNG_URL") orelse {
+        std.log.err("Missing SEARXNG_URL env var", .{});
+        return error.MissingSearxngUrl;
+    };
+
+    const search_uri = std.Uri.parse(search_url) catch |err| {
+        std.log.err("Invalid SEARXNG_URL: {s}", .{search_url});
+        return err;
+    };
+    if (!std.ascii.eqlIgnoreCase("http", search_uri.scheme) and !std.ascii.eqlIgnoreCase("https", search_uri.scheme)) {
+        std.log.err("SEARXNG_URL scheme must be `http` or `https`", .{});
+        return error.BadSearxngUriScheme;
+    }
+    if (search_uri.host == null or search_uri.host.?.isEmpty()) {
+        std.log.err("Missing host value in SEARXNG_URL", .{});
+        return error.MissingSearxngHost;
+    }
+
+    try serve(
+        init.gpa,
+        init.io,
+        &stdin.interface,
+        &stdout.interface,
+        search_uri,
+        search,
+    );
 }
 
 test {
