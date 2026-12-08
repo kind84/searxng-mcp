@@ -86,7 +86,7 @@ pub fn serve(
             continue;
         }
 
-        handle(a, io, out, method, id, obj.get("params"), search_uri, searchFn) catch |err| switch (err) {
+        handleRpcMethod(a, io, out, method, id, obj.get("params"), search_uri, searchFn) catch |err| switch (err) {
             error.InvalidParams => {
                 log.warn("invalid params: {}", .{err});
                 try errorAnswer(out, id, types.Error{ .code = -32602, .message = "Invalid params" });
@@ -110,7 +110,7 @@ pub fn serve(
     }
 }
 
-fn handle(
+fn handleRpcMethod(
     a: std.mem.Allocator,
     io: std.Io,
     out: *std.Io.Writer,
