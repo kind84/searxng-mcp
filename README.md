@@ -25,10 +25,25 @@ Set `SEARXNG_URL` to the base URL of your SearXNG instance, for example
 `http://localhost:8888`. The server adds `/search` itself. It does not
 start without this variable.
 
-To add the server to OpenCode:
+### OpenCode
+
+Tested with OpenCode `v2.4.2`.
 
 ```
-$ opencode mcp add --global --env SEARXNG_URL=<your-searxng-base-url> searxng -- ~/.local/bin/searxng_mcp
+$ opencode mcp add --global --env SEARXNG_URL=http://localhost:8888 searxng -- ~/.local/bin/searxng_mcp
+```
+
+Then edit the `searxng` entry in `~/.config/opencode/opencode.json` and add
+`"codemode": false`. By default OpenCode exposes MCP tools only through
+its _Code Mode_ runtime, and smaller local models rarely use them there.
+With `codemode` off, the model sees the tool as `searxng_search`.
+
+Optional: to keep all searches on your SearXNG instance, deny OpenCode's
+built-in `websearch` tool in your permissions and add a rule to your
+`AGENTS.md`, for example:
+
+```
+- For web searches, use the `searxng_search` tool.
 ```
 
 ## Tool
