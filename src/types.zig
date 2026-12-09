@@ -51,23 +51,33 @@ pub const InputSchema = struct {
 
 /// The properties of the tool input schema.
 pub const SchemaProperties = struct {
-    query: SchemaQuery,
-    count: SchemaCount,
+    query: SchemaString,
+    count: SchemaInteger,
+    time_range: SchemaString,
+    language: SchemaString,
+    category: SchemaString,
 };
 
-/// Query property schema.
-pub const SchemaQuery = struct {
+/// String type schema property.
+pub const SchemaString = struct {
     type: SchemaType = .string,
+    @"enum": ?[]const [:0]const u8 = null,
     description: []const u8,
 };
 
-/// Count property schema.
-pub const SchemaCount = struct {
+/// Integer type schema property.
+pub const SchemaInteger = struct {
     type: SchemaType = .integer,
     minimum: ?u8,
     maximum: ?u8,
     description: []const u8,
 };
+
+/// The `time_range` schema property possible values.
+pub const TimeRange = enum { day, week, month, year };
+
+/// The `category` schema property possible values.
+pub const Category = enum { general, news, it, science };
 
 /// Successful response to the `tools/call` RPC method.
 pub const ToolsCallResult = struct {

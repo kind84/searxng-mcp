@@ -154,8 +154,25 @@ fn toolsList(id: std.json.Value, out: *std.Io.Writer) !void {
                 .inputSchema = .{
                     .type = .object,
                     .properties = .{
-                        .query = .{ .description = "Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it." },
-                        .count = .{ .minimum = 1, .maximum = 10, .description = "Number of results. Default 5." },
+                        .query = .{
+                            .description = "Only return results from this period. Omit it unless the question is about recent events or the latest version.",
+                        },
+                        .count = .{
+                            .minimum = 1,
+                            .maximum = 10,
+                            .description = "Number of results. Default 5.",
+                        },
+                        .time_range = .{
+                            .@"enum" = std.meta.fieldNames(types.TimeRange),
+                            .description = "Only return results from this period. Omit it unless the question is about recent events or the latest version.",
+                        },
+                        .language = .{
+                            .description = "Language code of the results, for example en or it. Omit it to search all languages.",
+                        },
+                        .category = .{
+                            .@"enum" = std.meta.fieldNames(types.Category),
+                            .description = "Search category. Default general. Use news for current events and it for software questions.",
+                        },
                     },
                     .required = &[_][]const u8{"query"},
                 },
@@ -201,6 +218,7 @@ fn toolsCall(
             return;
         },
     };
+
     const query = sw: switch (args.get("query") orelse {
         try resultAnswer(types.ToolsCallResult, .{
             .content = &[_]types.ContentBlock{.{ .text = "Missing query" }},
@@ -226,6 +244,7 @@ fn toolsCall(
             return;
         },
     };
+
     const count: u8 = sw: switch (args.get("count") orelse .null) {
         .integer => |i| {
             if (i < 1 or i > 10) {
