@@ -14,13 +14,21 @@ fn validCharFn(c: u8) bool {
     };
 }
 
+/// Query parameters to call `search`.
+pub const QueryParams = struct {
+    query: []const u8,
+    time_range: ?types.TimeRange = null,
+    language: ?[]const u8 = null,
+    category: ?types.Category = null,
+};
+
 pub fn search(
     a: std.mem.Allocator,
     io: std.Io,
-    query: []const u8,
-    count: u8,
     search_uri: std.Uri,
-    diagnostics: *Diagnostics,
+    params: QueryParams,
+    count: u8,
+    diagnostics: *types.Diagnostics,
 ) ![]const u8 {
     var http = std.http.Client{
         .allocator = a,
@@ -31,21 +39,16 @@ pub fn search(
     var w: std.Io.Writer.Allocating = .init(a);
     defer w.deinit();
 
-    var buf: std.Io.Writer.Allocating = .init(a);
-    defer buf.deinit();
-    try percentEncode(&buf.writer, query);
-
-    var u = search_uri;
-
-    const q = try a.print("q={s}&format=json", .{buf.written()});
-    defer a.free(q);
-
     const base_path = switch (search_uri.path) {
         .raw, .percent_encoded => |s| std.mem.trimEnd(u8, s, "/"),
     };
     const path = try a.print("{s}/search", .{base_path});
     defer a.free(path);
 
+    const q = try buildQuery(a, params);
+    defer a.free(q);
+
+    var u = search_uri;
     u.path = .{ .percent_encoded = path };
     u.query = .{ .percent_encoded = q };
 
@@ -92,6 +95,27 @@ pub fn search(
     }
 
     return formatResponse(a, res_str, count);
+}
+
+fn buildQuery(a: std.mem.Allocator, params: QueryParams) ![]const u8 {
+    var q: std.Io.Writer.Allocating = .init(a);
+    defer q.deinit();
+
+    try q.writer.print("q=", .{});
+
+    try percentEncode(&q.writer, params.query);
+
+    try q.writer.print("&format=json", .{});
+    if (params.time_range) |tr| {
+        try q.writer.print("&time_range={s}", .{@tagName(tr)});
+    }
+    if (params.language) |lang| {
+        try q.writer.print("&language={s}", .{lang});
+    }
+    if (params.category) |cat| {
+        try q.writer.print("&category={s}", .{@tagName(cat)});
+    }
+    return q.toOwnedSlice();
 }
 
 /// Query must be percent encoded by its own.
@@ -268,5 +292,26 @@ test "percentEncode" {
     try std.testing.expectEqualStrings(expected, actual);
 }
 
+test "buildQuery" {
+    const a = std.testing.allocator;
+    try testBuildQuery(a, .{ .query = "my query" }, "q=my%20query&format=json");
+    try testBuildQuery(
+        a,
+        .{ .query = "my query", .time_range = .day, .language = "cr", .category = .it },
+        "q=my%20query&format=json&time_range=day&language=cr&category=it",
+    );
+    try testBuildQuery(
+        a,
+        .{ .query = "my query", .language = "cr" },
+        "q=my%20query&format=json&language=cr",
+    );
+}
+
+fn testBuildQuery(a: std.mem.Allocator, args: QueryParams, expected: []const u8) !void {
+    const actual = try buildQuery(a, args);
+    defer a.free(actual);
+    try std.testing.expectEqualStrings(expected, actual);
+}
+
 const std = @import("std");
-const Diagnostics = @import("./types.zig").Diagnostics;
+const types = @import("./types.zig");

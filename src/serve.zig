@@ -7,10 +7,10 @@ const server_info = types.ServerInfo{ .name = "searxng", .version = "0.1" };
 const searchFunc = *const fn (
     a: std.mem.Allocator,
     io: std.Io,
-    query: []const u8,
-    count: u8,
     search_uri: std.Uri,
-    diagnostics: *Diagnostics,
+    params: QueryParams,
+    count: u8,
+    diagnostics: *types.Diagnostics,
 ) anyerror![]const u8;
 
 pub fn serve(
@@ -155,7 +155,7 @@ fn toolsList(id: std.json.Value, out: *std.Io.Writer) !void {
                     .type = .object,
                     .properties = .{
                         .query = .{
-                            .description = "Only return results from this period. Omit it unless the question is about recent events or the latest version.",
+                            .description = "Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it.",
                         },
                         .count = .{
                             .minimum = 1,
@@ -169,9 +169,9 @@ fn toolsList(id: std.json.Value, out: *std.Io.Writer) !void {
                         .language = .{
                             .description = "Language code of the results, for example en or it. Omit it to search all languages.",
                         },
-                        .category = .{
+                        .categories = .{
                             .@"enum" = std.meta.fieldNames(types.Category),
-                            .description = "Search category. Default general. Use news for current events and it for software questions.",
+                            .description = "Search categories. Default general. Use news for current events and it for software questions.",
                         },
                     },
                     .required = &[_][]const u8{"query"},
@@ -266,8 +266,73 @@ fn toolsCall(
         },
     };
 
+    const time_range: ?types.TimeRange = switch (args.get("time_range") orelse .null) {
+        .string => |s| std.meta.stringToEnum(types.TimeRange, s) orelse {
+            try resultAnswer(types.ToolsCallResult, .{
+                .content = &[_]types.ContentBlock{.{ .text = "Invalid time_range, see the enum in the tool schema" }},
+                .isError = true,
+            }, id, out);
+            return;
+        },
+        .null => null,
+        else => {
+            try resultAnswer(types.ToolsCallResult, .{
+                .content = &[_]types.ContentBlock{.{ .text = "Invalid time_range type, must be a string" }},
+                .isError = true,
+            }, id, out);
+            return;
+        },
+    };
+
+    const language: ?[]const u8 = sw: switch (args.get("language") orelse .null) {
+        .string => |s| {
+            if (s.len == 0) break :sw null;
+            if (!isValidLanguage(s)) {
+                try resultAnswer(types.ToolsCallResult, .{
+                    .content = &[_]types.ContentBlock{.{ .text = "Invalid language, accepted characters are a-zA-Z and `-`. 7 chars max" }},
+                    .isError = true,
+                }, id, out);
+                return;
+            }
+            break :sw s;
+        },
+        .null => null,
+        else => {
+            try resultAnswer(types.ToolsCallResult, .{
+                .content = &[_]types.ContentBlock{.{ .text = "Invalid language type, must be a string" }},
+                .isError = true,
+            }, id, out);
+            return;
+        },
+    };
+
+    const category: ?types.Category = switch (args.get("categories") orelse .null) {
+        .string => |s| std.meta.stringToEnum(types.Category, s) orelse {
+            try resultAnswer(types.ToolsCallResult, .{
+                .content = &[_]types.ContentBlock{.{ .text = "Invalid categories, see the enum in the tool schema" }},
+                .isError = true,
+            }, id, out);
+            return;
+        },
+        .null => null,
+        else => {
+            try resultAnswer(types.ToolsCallResult, .{
+                .content = &[_]types.ContentBlock{.{ .text = "Invalid categories type, must be a string" }},
+                .isError = true,
+            }, id, out);
+            return;
+        },
+    };
+
+    const query_params = QueryParams{
+        .query = query,
+        .time_range = time_range,
+        .language = language,
+        .category = category,
+    };
     var diagnostics = Diagnostics{};
-    const result = searchFn(a, io, query, count, search_uri, &diagnostics) catch |err| switch (err) {
+
+    const result = searchFn(a, io, search_uri, query_params, count, &diagnostics) catch |err| switch (err) {
         error.NoResults => {
             const msg = try a.print("No results for: {s}", .{query});
             defer a.free(msg);
@@ -340,15 +405,42 @@ fn errorAnswer(out: *std.Io.Writer, id: ?std.json.Value, err: types.Error) !void
     try out.flush();
 }
 
-pub fn mockSearch(a: std.mem.Allocator, _: std.Io, query: []const u8, count: u8, _: std.Uri, _: *Diagnostics) ![]const u8 {
-    return a.print("{s}: {d}", .{ query, count });
+fn isValidLangChar(char: u8) bool {
+    return switch (char) {
+        'A'...'Z', 'a'...'z', '-' => true,
+        else => false,
+    };
 }
 
-pub fn failingSearch(_: std.mem.Allocator, _: std.Io, _: []const u8, _: u8, _: std.Uri, _: *Diagnostics) ![]const u8 {
+fn isValidLanguage(lang: []const u8) bool {
+    if (lang.len > 7) return false;
+    for (lang) |char| {
+        if (!isValidLangChar(char)) return false;
+    }
+    return true;
+}
+
+pub fn mockSearch(a: std.mem.Allocator, _: std.Io, _: std.Uri, params: QueryParams, count: u8, _: *Diagnostics) ![]const u8 {
+    var list: std.ArrayList(u8) = .empty;
+    defer list.deinit(a);
+    try list.print(a, "query: {s}, count: {d}\n", .{ params.query, count });
+    if (params.time_range) |tr| {
+        try list.print(a, "time_range: {s}\n", .{@tagName(tr)});
+    }
+    if (params.language) |lang| {
+        try list.print(a, "language: {s}\n", .{lang});
+    }
+    if (params.category) |cat| {
+        try list.print(a, "categories: {s}\n", .{@tagName(cat)});
+    }
+    return list.toOwnedSlice(a);
+}
+
+pub fn failingSearch(_: std.mem.Allocator, _: std.Io, _: std.Uri, _: QueryParams, _: u8, _: *Diagnostics) ![]const u8 {
     return error.Boom;
 }
 
-pub fn badStatusSearch(_: std.mem.Allocator, _: std.Io, _: []const u8, _: u8, _: std.Uri, d: *Diagnostics) ![]const u8 {
+pub fn badStatusSearch(_: std.mem.Allocator, _: std.Io, _: std.Uri, _: QueryParams, _: u8, d: *Diagnostics) ![]const u8 {
     d.status_code = .teapot;
     return error.BadStatus;
 }
@@ -369,8 +461,11 @@ test "serve" {
         \\{"jsonrpc":"2.0","id":6,"method":"initialize"}
         \\{"jsonrpc":"2.0","id":7,"method":"tools/list"}
         \\{"jsonrpc":"2.0","id":8,"method":"tools/list", "params":{"cursor": "x"}}
-        \\{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"search","arguments":{"query":"searxng release notes","count":3}}}
+        \\{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"search","arguments":{"query":"searxng release notes","count":3, "time_range": "day", "language": "cr", "categories": "it"}}}
         \\{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"search","arguments":{}}}
+        \\{"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"search","arguments":{"query":"searxng release notes","count":3, "time_range": 42, "language": "cr", "categories": "it"}}}
+        \\{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"search","arguments":{"query":"searxng release notes","count":3, "time_range": "day", "language": 42, "categories": "it"}}}
+        \\{"jsonrpc":"2.0","id":13,"method":"tools/call","params":{"name":"search","arguments":{"query":"searxng release notes","count":3, "time_range": "day", "language": "cr", "categories": 42}}}
         \\{"jsonrpc":"2.0","method":"notifications/initialized"}
         \\{"jsonrpc":"2.0","method":"notifications/xyz"}
         \\{"jsonrpc":"2.0","id":"abc","method":"ping"}
@@ -391,10 +486,13 @@ test "serve" {
         \\{"jsonrpc":"2.0","id":4,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"searxng","version":"0.1"}}}
         \\{"jsonrpc":"2.0","id":5,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"searxng","version":"0.1"}}}
         \\{"jsonrpc":"2.0","id":6,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"searxng","version":"0.1"}}}
-        \\{"jsonrpc":"2.0","id":7,"result":{"tools":[{"name":"search","description":"Search the web through the user's SearXNG server. Use it for recent events, software versions and documentation.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it."},"count":{"type":"integer","minimum":1,"maximum":10,"description":"Number of results. Default 5."}},"required":["query"]}}]}}
-        \\{"jsonrpc":"2.0","id":8,"result":{"tools":[{"name":"search","description":"Search the web through the user's SearXNG server. Use it for recent events, software versions and documentation.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it."},"count":{"type":"integer","minimum":1,"maximum":10,"description":"Number of results. Default 5."}},"required":["query"]}}]}}
-        \\{"jsonrpc":"2.0","id":9,"result":{"content":[{"type":"text","text":"searxng release notes: 3"}],"isError":false}}
+        \\{"jsonrpc":"2.0","id":7,"result":{"tools":[{"name":"search","description":"Search the web through the user's SearXNG server. Use it for recent events, software versions and documentation.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it."},"count":{"type":"integer","minimum":1,"maximum":10,"description":"Number of results. Default 5."},"time_range":{"type":"string","enum":["day","week","month","year"],"description":"Only return results from this period. Omit it unless the question is about recent events or the latest version."},"language":{"type":"string","description":"Language code of the results, for example en or it. Omit it to search all languages."},"categories":{"type":"string","enum":["general","news","it","science"],"description":"Search categories. Default general. Use news for current events and it for software questions."}},"required":["query"]}}]}}
+        \\{"jsonrpc":"2.0","id":8,"result":{"tools":[{"name":"search","description":"Search the web through the user's SearXNG server. Use it for recent events, software versions and documentation.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it."},"count":{"type":"integer","minimum":1,"maximum":10,"description":"Number of results. Default 5."},"time_range":{"type":"string","enum":["day","week","month","year"],"description":"Only return results from this period. Omit it unless the question is about recent events or the latest version."},"language":{"type":"string","description":"Language code of the results, for example en or it. Omit it to search all languages."},"categories":{"type":"string","enum":["general","news","it","science"],"description":"Search categories. Default general. Use news for current events and it for software questions."}},"required":["query"]}}]}}
+        \\{"jsonrpc":"2.0","id":9,"result":{"content":[{"type":"text","text":"query: searxng release notes, count: 3\ntime_range: day\nlanguage: cr\ncategories: it\n"}],"isError":false}}
         \\{"jsonrpc":"2.0","id":10,"result":{"content":[{"type":"text","text":"Missing query"}],"isError":true}}
+        \\{"jsonrpc":"2.0","id":11,"result":{"content":[{"type":"text","text":"Invalid time_range type, must be a string"}],"isError":true}}
+        \\{"jsonrpc":"2.0","id":12,"result":{"content":[{"type":"text","text":"Invalid language type, must be a string"}],"isError":true}}
+        \\{"jsonrpc":"2.0","id":13,"result":{"content":[{"type":"text","text":"Invalid categories type, must be a string"}],"isError":true}}
         \\{"jsonrpc":"2.0","id":"abc","result":{}}
         \\{"jsonrpc":"2.0","id":null,"error":{"code":-32600,"message":"Invalid request: invalid id"}}
         \\
@@ -433,7 +531,20 @@ test "serve, search bad status code" {
     , w.buffered());
 }
 
+test "isValidLanguage" {
+    try testIsValidLanguage("cr", true);
+    try testIsValidLanguage("en-US", true);
+    try testIsValidLanguage("en!", false);
+    try testIsValidLanguage("american-english", false);
+}
+
+fn testIsValidLanguage(lang: []const u8, expected: bool) !void {
+    const actual = isValidLanguage(lang);
+    try std.testing.expectEqual(expected, actual);
+}
+
 const std = @import("std");
 const builtin = @import("builtin");
 const types = @import("./types.zig");
 const Diagnostics = types.Diagnostics;
+const QueryParams = @import("./search.zig").QueryParams;

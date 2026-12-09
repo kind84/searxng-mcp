@@ -55,7 +55,7 @@ pub const SchemaProperties = struct {
     count: SchemaInteger,
     time_range: SchemaString,
     language: SchemaString,
-    category: SchemaString,
+    categories: SchemaString,
 };
 
 /// String type schema property.
@@ -76,7 +76,7 @@ pub const SchemaInteger = struct {
 /// The `time_range` schema property possible values.
 pub const TimeRange = enum { day, week, month, year };
 
-/// The `category` schema property possible values.
+/// The `categories` schema property possible values.
 pub const Category = enum { general, news, it, science };
 
 /// Successful response to the `tools/call` RPC method.
