@@ -19,7 +19,7 @@ pub const QueryParams = struct {
     query: []const u8,
     time_range: ?types.TimeRange = null,
     language: ?[]const u8 = null,
-    category: ?types.Category = null,
+    categories: ?types.Category = null,
 };
 
 pub fn search(
@@ -101,19 +101,19 @@ fn buildQuery(a: std.mem.Allocator, params: QueryParams) ![]const u8 {
     var q: std.Io.Writer.Allocating = .init(a);
     defer q.deinit();
 
-    try q.writer.print("q=", .{});
+    try q.writer.writeAll("q=");
 
     try percentEncode(&q.writer, params.query);
 
-    try q.writer.print("&format=json", .{});
+    try q.writer.writeAll("&format=json");
     if (params.time_range) |tr| {
         try q.writer.print("&time_range={s}", .{@tagName(tr)});
     }
     if (params.language) |lang| {
         try q.writer.print("&language={s}", .{lang});
     }
-    if (params.category) |cat| {
-        try q.writer.print("&category={s}", .{@tagName(cat)});
+    if (params.categories) |cat| {
+        try q.writer.print("&categories={s}", .{@tagName(cat)});
     }
     return q.toOwnedSlice();
 }
@@ -297,8 +297,8 @@ test "buildQuery" {
     try testBuildQuery(a, .{ .query = "my query" }, "q=my%20query&format=json");
     try testBuildQuery(
         a,
-        .{ .query = "my query", .time_range = .day, .language = "cr", .category = .it },
-        "q=my%20query&format=json&time_range=day&language=cr&category=it",
+        .{ .query = "my query", .time_range = .day, .language = "cr", .categories = .it },
+        "q=my%20query&format=json&time_range=day&language=cr&categories=it",
     );
     try testBuildQuery(
         a,
@@ -307,8 +307,8 @@ test "buildQuery" {
     );
 }
 
-fn testBuildQuery(a: std.mem.Allocator, args: QueryParams, expected: []const u8) !void {
-    const actual = try buildQuery(a, args);
+fn testBuildQuery(a: std.mem.Allocator, params: QueryParams, expected: []const u8) !void {
+    const actual = try buildQuery(a, params);
     defer a.free(actual);
     try std.testing.expectEqualStrings(expected, actual);
 }
