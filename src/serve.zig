@@ -20,6 +20,7 @@ pub fn serve(
     out: *std.Io.Writer,
     search_uri: std.Uri,
     searchFn: searchFunc,
+    default_lang: ?[]const u8,
 ) !void {
     while (true) {
         const maybe_line = in.takeDelimiter('\n') catch |err| switch (err) {
@@ -86,7 +87,17 @@ pub fn serve(
             continue;
         }
 
-        handleRpcMethod(a, io, out, method, id, obj.get("params"), search_uri, searchFn) catch |err| switch (err) {
+        handleRpcMethod(
+            a,
+            io,
+            out,
+            method,
+            id,
+            obj.get("params"),
+            search_uri,
+            searchFn,
+            default_lang,
+        ) catch |err| switch (err) {
             error.InvalidParams => {
                 log.warn("invalid params: {}", .{err});
                 try errorAnswer(out, id, types.Error{ .code = -32602, .message = "Invalid params" });
@@ -119,12 +130,13 @@ fn handleRpcMethod(
     params: ?std.json.Value,
     search_uri: std.Uri,
     searchFn: searchFunc,
+    default_lang: ?[]const u8,
 ) !void {
     switch (std.meta.stringToEnum(types.RpcMethod, method) orelse return error.UnknownMethod) {
         .initialize => try initialize(params, id, out),
         .ping => try resultAnswer(struct {}, .{}, id, out),
         .@"tools/list" => try toolsList(id, out),
-        .@"tools/call" => try toolsCall(a, io, params, id, out, search_uri, searchFn),
+        .@"tools/call" => try toolsCall(a, io, params, id, out, search_uri, searchFn, default_lang),
         else => return error.UnknownMethod,
     }
 }
@@ -164,14 +176,14 @@ fn toolsList(id: std.json.Value, out: *std.Io.Writer) !void {
                         },
                         .time_range = .{
                             .@"enum" = std.meta.fieldNames(types.TimeRange),
-                            .description = "Only return results from this period. Use it only for news or events. Don't use it to find the latest version of something, because that release cna be older than the period.",
+                            .description = "Only return results from this period. Use it only for news or events. Don't use it to find the latest version of something, because that release can be older than the period.",
                         },
                         .language = .{
-                            .description = "Language code of the results, for example en or it. Omit it to search all languages.",
+                            .description = "Language code of the results, for example en or it. Omit it to use the default language.",
                         },
                         .categories = .{
                             .@"enum" = std.meta.fieldNames(types.Category),
-                            .description = "Search category, one value. Default general. Use `news` for current events. Use `it` only to find code, pagkages or programming answers.",
+                            .description = "Search category, one value. Default general. Use `news` for current events. Use `it` only to find code, packages or programming answers.",
                         },
                     },
                     .required = &[_][]const u8{"query"},
@@ -189,6 +201,7 @@ fn toolsCall(
     out: *std.Io.Writer,
     search_uri: std.Uri,
     searchFn: searchFunc,
+    default_lang: ?[]const u8,
 ) !void {
     const params = switch (params_val orelse .null) {
         .object => |o| o,
@@ -273,7 +286,7 @@ fn toolsCall(
 
     const language: ?[]const u8 = sw: switch (args.get("language") orelse .null) {
         .string => |s| {
-            if (s.len == 0) break :sw null;
+            if (s.len == 0) break :sw default_lang;
             if (!isValidLanguage(s)) {
                 try resultAnswer(types.ToolsCallResult, .{
                     .content = &[_]types.ContentBlock{.{ .text = "Invalid language, accepted characters are a-zA-Z and `-`. 7 chars max" }},
@@ -283,7 +296,7 @@ fn toolsCall(
             }
             break :sw s;
         },
-        .null => null,
+        .null => default_lang,
         else => {
             try resultAnswer(types.ToolsCallResult, .{
                 .content = &[_]types.ContentBlock{.{ .text = "Invalid language type, must be a string" }},
@@ -410,7 +423,7 @@ fn isValidLangChar(char: u8) bool {
     };
 }
 
-fn isValidLanguage(lang: []const u8) bool {
+pub fn isValidLanguage(lang: []const u8) bool {
     if (lang.len > 7) return false;
     for (lang) |char| {
         if (!isValidLangChar(char)) return false;
@@ -476,7 +489,7 @@ test "serve" {
     var buf: [1 << 13]u8 = undefined;
     var w: std.Io.Writer = .fixed(&buf);
 
-    try serve(std.testing.allocator, std.testing.io, &r, &w, foo_uri, mockSearch);
+    try serve(std.testing.allocator, std.testing.io, &r, &w, foo_uri, mockSearch, null);
 
     try std.testing.expectEqualStrings(
         \\{"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"Parse error"}}
@@ -488,8 +501,8 @@ test "serve" {
         \\{"jsonrpc":"2.0","id":4,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"searxng","version":"0.1"}}}
         \\{"jsonrpc":"2.0","id":5,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"searxng","version":"0.1"}}}
         \\{"jsonrpc":"2.0","id":6,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"searxng","version":"0.1"}}}
-        \\{"jsonrpc":"2.0","id":7,"result":{"tools":[{"name":"search","description":"Search the web through the user's SearXNG server. Use it for recent events, software versions and documentation.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it."},"count":{"type":"integer","minimum":1,"maximum":10,"description":"Number of results. Default 5."},"time_range":{"type":"string","enum":["day","week","month","year"],"description":"Only return results from this period. Use it only for news or events. Don't use it to find the latest version of something, because that release cna be older than the period."},"language":{"type":"string","description":"Language code of the results, for example en or it. Omit it to search all languages."},"categories":{"type":"string","enum":["general","news","it","science"],"description":"Search category, one value. Default general. Use `news` for current events. Use `it` only to find code, pagkages or programming answers."}},"required":["query"]}}]}}
-        \\{"jsonrpc":"2.0","id":8,"result":{"tools":[{"name":"search","description":"Search the web through the user's SearXNG server. Use it for recent events, software versions and documentation.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it."},"count":{"type":"integer","minimum":1,"maximum":10,"description":"Number of results. Default 5."},"time_range":{"type":"string","enum":["day","week","month","year"],"description":"Only return results from this period. Use it only for news or events. Don't use it to find the latest version of something, because that release cna be older than the period."},"language":{"type":"string","description":"Language code of the results, for example en or it. Omit it to search all languages."},"categories":{"type":"string","enum":["general","news","it","science"],"description":"Search category, one value. Default general. Use `news` for current events. Use `it` only to find code, pagkages or programming answers."}},"required":["query"]}}]}}
+        \\{"jsonrpc":"2.0","id":7,"result":{"tools":[{"name":"search","description":"Search the web through the user's SearXNG server. Use it for recent events, software versions and documentation.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it."},"count":{"type":"integer","minimum":1,"maximum":10,"description":"Number of results. Default 5."},"time_range":{"type":"string","enum":["day","week","month","year"],"description":"Only return results from this period. Use it only for news or events. Don't use it to find the latest version of something, because that release can be older than the period."},"language":{"type":"string","description":"Language code of the results, for example en or it. Omit it to use the default language."},"categories":{"type":"string","enum":["general","news","it","science"],"description":"Search category, one value. Default general. Use `news` for current events. Use `it` only to find code, packages or programming answers."}},"required":["query"]}}]}}
+        \\{"jsonrpc":"2.0","id":8,"result":{"tools":[{"name":"search","description":"Search the web through the user's SearXNG server. Use it for recent events, software versions and documentation.","inputSchema":{"type":"object","properties":{"query":{"type":"string","description":"Search terms for a web search engine. Use a few keywords, not a full sentence. Add a version number or a year when the answer depends on it."},"count":{"type":"integer","minimum":1,"maximum":10,"description":"Number of results. Default 5."},"time_range":{"type":"string","enum":["day","week","month","year"],"description":"Only return results from this period. Use it only for news or events. Don't use it to find the latest version of something, because that release can be older than the period."},"language":{"type":"string","description":"Language code of the results, for example en or it. Omit it to use the default language."},"categories":{"type":"string","enum":["general","news","it","science"],"description":"Search category, one value. Default general. Use `news` for current events. Use `it` only to find code, packages or programming answers."}},"required":["query"]}}]}}
         \\{"jsonrpc":"2.0","id":9,"result":{"content":[{"type":"text","text":"query: searxng release notes, count: 3\ntime_range: day\nlanguage: cr\ncategories: it\n"}],"isError":false}}
         \\{"jsonrpc":"2.0","id":10,"result":{"content":[{"type":"text","text":"query: searxng release notes, count: 3\ntime_range: day\ncategories: it\n"}],"isError":false}}
         \\{"jsonrpc":"2.0","id":11,"result":{"content":[{"type":"text","text":"Missing query"}],"isError":true}}
@@ -505,6 +518,27 @@ test "serve" {
     , w.buffered());
 }
 
+test "serve, default language" {
+    std.testing.log_level = .err;
+    const foo_uri = std.Uri{ .scheme = "foo" };
+
+    var r: std.Io.Reader = .fixed(
+        \\{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search","arguments":{"query":"searxng release notes"}}}
+        \\{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"search","arguments":{"query":"searxng release notes", "language": "it"}}}
+    );
+
+    var buf: [1 << 13]u8 = undefined;
+    var w: std.Io.Writer = .fixed(&buf);
+
+    try serve(std.testing.allocator, std.testing.io, &r, &w, foo_uri, mockSearch, "en");
+
+    try std.testing.expectEqualStrings(
+        \\{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"query: searxng release notes, count: 5\nlanguage: en\n"}],"isError":false}}
+        \\{"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"query: searxng release notes, count: 5\nlanguage: it\n"}],"isError":false}}
+        \\
+    , w.buffered());
+}
+
 test "serve, search failure" {
     const foo_uri = std.Uri{ .scheme = "foo" };
     var r: std.Io.Reader = .fixed(
@@ -513,7 +547,7 @@ test "serve, search failure" {
     var buf: [1 << 12]u8 = undefined;
     var w: std.Io.Writer = .fixed(&buf);
 
-    try serve(std.testing.allocator, std.testing.io, &r, &w, foo_uri, failingSearch);
+    try serve(std.testing.allocator, std.testing.io, &r, &w, foo_uri, failingSearch, "en");
 
     try std.testing.expectEqualStrings(
         \\{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"SearXNG request failed: Boom"}],"isError":true}}
@@ -529,7 +563,7 @@ test "serve, search bad status code" {
     var buf: [1 << 12]u8 = undefined;
     var w: std.Io.Writer = .fixed(&buf);
 
-    try serve(std.testing.allocator, std.testing.io, &r, &w, foo_uri, badStatusSearch);
+    try serve(std.testing.allocator, std.testing.io, &r, &w, foo_uri, badStatusSearch, "en");
 
     try std.testing.expectEqualStrings(
         \\{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"SearXNG request returned status code 418: I'm a teapot"}],"isError":true}}

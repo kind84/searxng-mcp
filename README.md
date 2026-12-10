@@ -25,6 +25,11 @@ Set `SEARXNG_URL` to the base URL of your SearXNG instance, for example
 `http://localhost:8888`. The server adds `/search` itself. It does not
 start without this variable.
 
+Optional: set `SEARXNG_LANGUAGE` to a language code, for example `en`.
+The server uses it when the model gives no language. If it is not set,
+the default language of your SearXNG instance applies. Set it to `all`
+to search all languages.
+
 ### OpenCode
 
 Tested with OpenCode `v2.4.2`.
@@ -50,10 +55,13 @@ built-in `websearch` tool in your permissions and add a rule to your
 
 The server has one tool, `search`:
 
-| Argument | Type    | Required | Description                            |
-|----------|---------|----------|----------------------------------------|
-| `query`  | string  | yes      | The search terms                       |
-| `count`  | integer | no       | Number of results, 1 to 10. Default 5. |
+| Argument     | Type    | Required | Description                                              |
+|--------------|---------|----------|----------------------------------------------------------|
+| `query`      | string  | yes      | The search terms                                         |
+| `count`      | integer | no       | Number of results, 1 to 10. Default 5.                   |
+| `time_range` | string  | no       | `day`, `week`, `month` or `year`. Default: no limit.     |
+| `language`   | string  | no       | Language code, for example `en`. Default: see above.     |
+| `categories` | string  | no       | `general`, `news`, `it` or `science`. Default `general`. |
 
 It returns each result as plain text with title, a URL and a short snippet.
 

@@ -9,6 +9,17 @@ pub fn main(init: std.process.Init) !void {
         return error.MissingSearxngUrl;
     };
 
+    const default_lang: ?[]const u8 = blk: {
+        if (init.environ_map.get("SEARXNG_LANGUAGE")) |lang| {
+            if (lang.len == 0) break :blk null;
+            if (!isValidLanguage(lang)) {
+                std.log.err("Invalid SEARXNG_LANGUAGE: {s}", .{lang});
+                return error.InvalidLanguage;
+            }
+            break :blk lang;
+        } else break :blk null;
+    };
+
     const search_uri = std.Uri.parse(search_url) catch |err| {
         std.log.err("Invalid SEARXNG_URL: {s}", .{search_url});
         return err;
@@ -29,6 +40,7 @@ pub fn main(init: std.process.Init) !void {
         &stdout.interface,
         search_uri,
         search,
+        default_lang,
     );
 }
 
@@ -40,3 +52,4 @@ test {
 const std = @import("std");
 const search = @import("./search.zig").search;
 const serve = @import("./serve.zig").serve;
+const isValidLanguage = @import("./serve.zig").isValidLanguage;
